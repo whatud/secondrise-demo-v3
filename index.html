@@ -1,24 +1,99 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>지금 내 생활에서, 어떤 일을 시작할 수 있을까요? | 두번째성장</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="v3.css"><script>document.documentElement.classList.add('js')</script></head><body>
+<link rel="stylesheet" href="v3.css"><script>document.documentElement.classList.add('js')</script>
+<style id="hv-css">
+/* 12/7 18시 첫 화면 시안: 남색 배경 없음, 첫 화면 안에 버튼. 움직임은 떠오름 한 가지 */
+.hv{background:var(--cream);color:var(--ink);overflow:hidden}
+.hv-kick{font-size:14.5px;font-weight:800;color:var(--coral)}
+.hv-h{font-size:27px;line-height:1.3;letter-spacing:-.04em;color:var(--navy);margin-top:6px}
+.hv-h span{display:block}
+.hv-sub{font-size:15.5px;color:var(--ink2);margin-top:8px;line-height:1.45}
+.hv .hv-go{width:100%;margin-top:16px}
+.hv-film{position:relative;overflow:hidden;background:var(--peach);cursor:pointer}
+.hv-f{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .7s ease}
+.hv-f.hv-cur{opacity:1;z-index:2}
+.hv-f img{width:100%;height:100%;object-fit:cover;display:block}
+.hv-tri{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--cream)}
+.hv-tri img{min-width:0}
+.hv-bars{position:absolute;left:16px;right:16px;bottom:10px;display:flex;gap:4px;z-index:6;opacity:.7}
+.hv-bars i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.4);overflow:hidden}
+.hv-bars b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.hv-bars i.hv-done b{transform:scaleX(1)}
+.hv-bars i.hv-run b{animation:hvbar var(--d,4.8s) linear forwards}
+@keyframes hvbar{to{transform:scaleX(1)}}
+@keyframes hvup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hv-say{z-index:5}
+.hv-who{font-size:13px;font-weight:800;color:var(--coral)}
+.hv-q{font-size:16.5px;font-weight:800;line-height:1.4;letter-spacing:-.03em;color:var(--ink);margin-top:2px}
+.hv-say.hv-new{animation:hvup .6s cubic-bezier(.16,.84,.3,1) both}
+.hv-in>*,.hv-copy>*,.hv-sheet>*{animation:hvup .7s cubic-bezier(.16,.84,.3,1) both}
+.hv-copy>*:nth-child(2),.hv-sheet>*:nth-child(2),.hv-c .hv-h{animation-delay:.08s}
+.hv-copy>*:nth-child(3),.hv-sheet>*:nth-child(3),.hv-c .hv-sub{animation-delay:.16s}
+.hv-paused *{animation-play-state:paused!important}
+
+/* A: 크림 바탕 + 둥근 사진 카드 + 흰 말풍선 */
+.hv-a{padding:18px 0 22px}
+.hv-a .hv-in{display:flex;flex-direction:column;padding:0 20px}
+.hv-a .hv-copy{display:contents}
+.hv-a .hv-kick{order:1}.hv-a .hv-h{order:2}.hv-a .hv-sub{order:3}.hv-a .hv-film{order:4}.hv-a .hv-go{order:5}
+.hv-a .hv-film{margin-top:14px;height:clamp(200px,33vh,250px);border-radius:20px}
+.hv-a .hv-say{position:absolute;left:12px;right:12px;bottom:22px;background:#fff;border-radius:16px 16px 16px 4px;padding:9px 13px 10px;box-shadow:0 4px 14px rgba(31,47,77,.12)}
+
+/* B: 위 사진 꽉 차게 + 아래 크림 시트가 올라와 덮음 */
+.hv-b{padding:0 0 22px;background:var(--cream)}
+.hv-b .hv-in{display:flex;flex-direction:column}
+.hv-b .hv-film{height:clamp(220px,37vh,290px)}
+.hv-b .hv-say{position:absolute;left:14px;bottom:30px;max-width:calc(100% - 28px);background:#fff;border-radius:16px 16px 16px 4px;padding:8px 13px 9px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.hv-b .hv-bars{bottom:auto;top:12px}
+.hv-b .hv-sheet{position:relative;z-index:7;margin-top:-18px;background:var(--cream);border-radius:22px 22px 0 0;padding:20px 20px 0}
+
+/* C: 글자 먼저 + 동그란 얼굴 세 개 */
+.hv-c{padding:22px 0 24px;background:linear-gradient(180deg,var(--cream) 0%,var(--cream) 55%,var(--peach) 100%)}
+.hv-c .hv-in{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px}
+.hv-c .hv-avs{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px;cursor:pointer}
+.hv-av{width:74px;height:74px;border-radius:50%;padding:0;border:3px solid transparent;background:var(--peach);overflow:hidden;transition:width .5s ease,height .5s ease,border-color .5s ease,opacity .5s ease;opacity:.55;cursor:pointer}
+.hv-av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.hv-av.hv-cur{width:104px;height:104px;border-color:var(--coral);opacity:1}
+.hv-c.hv-all .hv-av{width:88px;height:88px;opacity:1;border-color:var(--coral)}
+.hv-c .hv-say{margin-top:14px;background:#fff;border-radius:16px;padding:10px 16px 11px;box-shadow:0 4px 14px rgba(31,47,77,.1);min-height:66px;width:100%;max-width:360px}
+.hv-c .hv-go{max-width:360px}
+
+@media (min-width:900px){
+ .hv-h{font-size:44px;line-height:1.24;margin-top:10px}
+ .hv-kick{font-size:16px}
+ .hv-sub{font-size:18px;margin-top:12px}
+ .hv .hv-go{width:auto;margin-top:26px;min-height:60px;font-size:18px;padding:0 32px}
+ .hv-who{font-size:14.5px}.hv-q{font-size:19px}
+ .hv-a{padding:40px 0 44px}
+ .hv-a .hv-in{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:center;max-width:1120px;margin:0 auto;padding:0 36px}
+ .hv-a .hv-copy{display:block}
+ .hv-a .hv-film{margin-top:0;height:min(440px,calc(100vh - 220px));min-height:340px;border-radius:24px}
+ .hv-a .hv-say{left:18px;right:auto;max-width:80%;bottom:26px;padding:11px 16px 12px}
+ .hv-b{padding:0}
+ .hv-b .hv-in{display:grid;grid-template-columns:1fr 1.05fr;align-items:stretch;min-height:min(520px,calc(100vh - 120px))}
+ .hv-b .hv-film{order:2;height:auto;min-height:420px}
+ .hv-b .hv-sheet{order:1;margin:0;border-radius:0;padding:48px 48px 48px max(36px,calc((100vw - 1120px)/2 + 36px));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+ .hv-b .hv-say{left:24px;bottom:34px;padding:11px 16px 12px}
+ .hv-b .hv-in{grid-template-columns:1.12fr 1fr}
+ .hv-b .hv-h{font-size:40px}
+ .hv-c{padding:26px 0 30px}
+ .hv-c .hv-h{margin-top:6px}
+ .hv-c .hv-avs{gap:16px;margin-top:18px}
+ .hv-av{width:80px;height:80px}.hv-av.hv-cur{width:108px;height:108px}.hv-c.hv-all .hv-av{width:92px;height:92px}
+ .hv-c .hv-say{max-width:520px;margin-top:12px;min-height:0}
+ .hv-c .hv-go{margin-top:18px}
+}
+@media (prefers-reduced-motion:reduce){.hv *{animation:none!important;transition:none!important}.hv-bars{display:none}}
+</style>
+</head><body>
 <div class="demo">최종 시안 시연판입니다. <b>신청과 결제는 저장되지 않아요.</b></div>
 <header class="hd"><div class="in"><a class="logo" href="index.html"><img src="img/logo_h.png" alt="두번째성장 SECONDRISE"></a>
 <nav class="menu"><a href="find.html">두번째 길찾기</a><a href="job-food.html">직업 체험</a><a href="story.html">두번째 이야기</a><a href="about.html">브랜드 소개</a></nav><button class="burger" aria-label="메뉴" onclick="document.querySelector('.drawer').classList.toggle('open')"><i></i><i></i><i></i></button></div>
 <nav class="drawer"><a href="find.html">두번째 길찾기</a><a href="job-food.html">직업 체험</a><a href="story.html">두번째 이야기</a><a href="about.html">브랜드 소개</a></nav></header>
 <main>
-<section class="hs" data-hs data-v='[{"w": "40대 엄마, 온라인 먹거리 판매", "q": ["아이 곁에 있으면서,", "다시 내 일을 시작했어요"]}, {"w": "50대 주부, 브랜드 리셀", "q": ["오래 쉬었던 내가,", "다시 설레는 일을 찾았어요"]}, {"w": "30대 직장인, 영상 자동화", "q": ["퇴근하고 나서,", "회사 밖 내 수입을 만들어요"]}, {"w": "먼저 해본 사람의 하루를 보고 골라요", "q": ["다음 두번째 인생은,", "이제 내 차례예요"]}]'><div class="hs-in"><div class="hs-copy">
-<div class="hs-top"><p class="hs-kick">두번째 인생, 두번째 선택</p>
-<h1 class="hs-h"><span class="hs-l"><i>지금 내 생활에서,</i></span><span class="hs-l"><i>어떤 일을</i></span><span class="hs-l"><i>시작할 수 있을까요?</i></span></h1></div>
-<div class="hs-voice" aria-live="polite"><p class="hs-who">40대 엄마, 온라인 먹거리 판매</p>
-<p class="hs-q"><span class="hs-l"><i>아이 곁에 있으면서,</i></span><span class="hs-l"><i>다시 내 일을 시작했어요</i></span></p></div>
-<a class="btn hs-go" href="find.html">1분 만에 내게 맞는 일 찾기<span class="ar">&rarr;</span></a></div>
-<div class="hs-film" title="누르면 다음 사람"><div class="hs-bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-<figure class="hs-f hs-one hs-cur"><img src="img/hero_p1.webp" alt="노트북 앞에서 웃으며 새 일을 시작하는 40대 엄마" style="object-position:46% 40%"></figure>
-<figure class="hs-f hs-one"><img src="img/hero_p2.webp" alt="가방 사진을 찍으며 브랜드 리셀을 하는 50대 주부" style="object-position:52% 35%"></figure>
-<figure class="hs-f hs-one"><img src="img/hero_p3.webp" alt="퇴근 후 영상 자동화로 수입을 만드는 30대 직장인" style="object-position:62% 35%"></figure>
-<figure class="hs-f hs-tri"><img src="img/hero_p1.webp" alt="" style="object-position:54% 30%"><img src="img/hero_p2.webp" alt="" style="object-position:52% 30%"><img src="img/hero_p3.webp" alt="" style="object-position:58% 30%"></figure></div>
-</div></section>
+<section class="hv hv-a" data-hv><div class="hv-in"><div class="hv-copy"><p class="hv-kick" data-k></p><h1 class="hv-h" data-h></h1><p class="hv-sub" data-s></p><a class="btn hv-go" href="find.html">1분 만에 내게 맞는 일 찾기<span class="ar">&rarr;</span></a></div>
+<div class="hv-film" title="누르면 다음 사람"><figure class="hv-f hv-cur"><img src="img/hero_p1.webp" alt="노트북 앞에서 웃으며 새 일을 시작하는 40대 엄마" style="object-position:46% 40%"></figure><figure class="hv-f"><img src="img/hero_p2.webp" alt="가방 사진을 찍으며 브랜드 리셀을 하는 50대 주부" style="object-position:52% 35%"></figure><figure class="hv-f"><img src="img/hero_p3.webp" alt="퇴근 후 영상 자동화로 수입을 만드는 30대 직장인" style="object-position:62% 35%"></figure><figure class="hv-f hv-tri"><img src="img/hero_p1.webp" alt="" style="object-position:50% 30%"><img src="img/hero_p2.webp" alt="" style="object-position:50% 30%"><img src="img/hero_p3.webp" alt="" style="object-position:50% 30%"></figure><div class="hv-say"><p class="hv-who" data-w></p><p class="hv-q" data-q></p></div><div class="hv-bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div></div></section>
 
 <section class="wrap sec"><p class="kick">혹시 요즘</p><h2 style="margin-top:6px">이런 걱정, 있으세요?</h2>
 <div class="wz"><div class="wz-il"><img src="img/il_worry.webp" alt="시간, 아이 가방, 돼지 저금통을 떠올리며 고민하는 그림"></div>
@@ -164,4 +239,21 @@ var io=new IntersectionObserver(function(es){es.forEach(function(x){x.target.cla
 els.forEach(function(e){io.observe(e)});
 function mid(){document.querySelectorAll('.flow').forEach(function(f){var e=f.querySelector('.fs b em');if(e){var a=f.getBoundingClientRect(),b=e.getBoundingClientRect();f.style.setProperty('--mid',(b.top-a.top+b.height/2-1)+'px')}})}
 mid();addEventListener('resize',mid);addEventListener('load',mid);})();
-</script></body></html>
+</script>
+<script>
+(function(){var s=document.querySelector('[data-hv]');if(!s)return;
+var C={"1": {"k": "두번째 인생, 두번째 선택", "h": ["지금 내 생활에서,", "어떤 일을 시작할 수 있을까요?"], "s": "먼저 해본 사람의 하루를 보고 골라요"}, "2": {"k": "다시 일하고 싶은 분께", "h": ["다시 일하고 싶은데,", "어디서부터 할지 막막하다면"], "s": "비슷한 고민에서 먼저 시작한 사람들이 있어요"}, "3": {"k": "내 시간에 맞는 두번째 일", "h": ["아이 곁에서도, 퇴근 뒤에도", "할 수 있는 일이 있어요"], "s": "먼저 해본 사람의 하루를 보고, 해 보고 정해요"}},V=[{"w": "40대 엄마, 온라인 먹거리 판매", "q": "아이 곁에서 다시 내 일을 시작했어요"}, {"w": "50대 주부, 브랜드 리셀", "q": "오래 쉬었던 내가, 설레는 일을 찾았어요"}, {"w": "30대 직장인, 영상 자동화", "q": "퇴근하고 회사 밖 내 수입을 만들어요"}, {"w": "먼저 해본 사람의 하루를 보고 골라요", "q": "다음 두번째 인생은, 이제 내 차례예요"}],m=location.search.match(/c=(\d)/),c=C[(m&&m[1])||'1']||C['1'];
+s.querySelector('[data-k]').textContent=c.k;s.querySelector('[data-s]').textContent=c.s;
+s.querySelector('[data-h]').innerHTML=c.h.map(function(x){return '<span>'+x+'</span>'}).join('');
+var F=[].slice.call(s.querySelectorAll('.hv-f')),A=[].slice.call(s.querySelectorAll('.hv-av')),B=[].slice.call(s.querySelectorAll('.hv-bars i')),
+say=s.querySelector('.hv-say'),w=s.querySelector('[data-w]'),q=s.querySelector('[data-q]'),D=[4800,4800,4800,5600],i=0,t=null,vis=true,
+N=F.length||4;
+function bars(){B.forEach(function(b,k){b.className=k<i?'hv-done':''});var a=B[i];if(!a)return;a.style.setProperty('--d',D[i]+'ms');void a.offsetWidth;a.className='hv-run';}
+function show(n){i=n;F.forEach(function(f,k){f.classList.toggle('hv-cur',k===n)});A.forEach(function(a,k){a.classList.toggle('hv-cur',k===n)});
+s.classList.toggle('hv-all',n===3);w.textContent=V[n].w;q.textContent=V[n].q;say.classList.remove('hv-new');void say.offsetWidth;say.classList.add('hv-new');bars();}
+function run(){clearTimeout(t);t=setTimeout(function(){if(vis&&document.visibilityState!=='hidden')show((i+1)%N);run();},D[i]);}
+var tap=s.querySelector('.hv-film,.hv-avs');if(tap)tap.addEventListener('click',function(){show((i+1)%N);run();});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(x){vis=x.isIntersecting;s.classList.toggle('hv-paused',!vis)})},{threshold:.15}).observe(s);
+show(0);if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))run();})();
+</script>
+</body></html>
