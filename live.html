@@ -12,7 +12,7 @@
 <div class="state" aria-label="시연용 상태 바꾸기"><span style="align-self:center;color:var(--mute)">시연용 화면 바꾸기:</span><button class="on" data-s="s1">방송 전</button><button data-s="s2">방송 중</button><button data-s="s3">방송 종료</button></div>
 <div class="lv on" id="s1"><div class="card w" style="margin-top:16px"><span class="pill">방송 전</span>
 <h3 style="margin-top:10px">12월 29일(화) 저녁 8시</h3>
-<dl class="why"><dt>보는 곳</dt><dd>두번째성장 유튜브 라이브. 카메라는 켜지 않아요.</dd><dt>준비물</dt><dd>노트북이면 따라 하기 편해요.</dd><dt>혜택</dt><dd>도매몰 할인 등 5가지. 미리 신청해 두세요.</dd></dl>
+<dl class="why"><dt>보는 곳</dt><dd>두번째성장 유튜브 라이브. 카메라는 켜지 않아요.</dd><dt>준비물</dt><dd>노트북이면 따라 하기 편해요.</dd><dt>혜택</dt><dd>도매몰 할인 등 4가지. 로그인하고 누르면 바로 신청돼요.</dd></dl>
 <div class="acts"><a class="btn" href="benefit.html">무료 혜택 신청하기<span class="ar">&rarr;</span></a></div></div></div>
 <div class="lv" id="s2"><div class="video"><img src="img/hero_class.jpg" alt=""><div class="pl"><i>&#9654;</i>지금 방송 중이에요<span style="font-weight:600;font-size:15px">누르면 유튜브 라이브가 열려요</span></div></div>
 <div class="acts"><a class="btn" href="#" data-soon="시연판이라 실제 방송으로 연결하지 않아요.">라이브 시청하기</a></div></div>
@@ -22,21 +22,21 @@
 <section class="wrap sec"><p class="kick">라이브 현장</p><h2 style="margin-top:6px">화면을 같이 보며 따라 해요</h2>
 <div class="lv-il lt"><img src="img/il_live.webp" alt="노트북 화면 속 라이브 수업을 카메라를 끈 채 편하게 보는 그림"><span class="lv-badge"><i></i>라이브</span></div>
 <div class="photo" style="margin-top:18px;aspect-ratio:4/3"><span class="chip">실제 수업 장면</span><img src="img/office_shelf.jpg" alt="함께 일하는 사무실" loading="lazy"></div>
-<div class="steps3 lt"><div><b>시작 절차</b>사업자 등록 살펴보기</div><div><b>함께 실습</b>고르고, 계산하고, 올리기</div><div><b>화면 시연</b>AI로 상품 소개 만들기</div></div></section>
+<div class="steps3 lt"><div><b>시작 절차</b>사업자 등록 살펴보기</div><div><b>함께 실습</b>고르고, 계산하고, 올리기</div><div><b>화면 시연</b>AI로 상세페이지 만들기</div></div></section>
 <script>document.querySelectorAll('.state button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.state button').forEach(function(x){x.classList.toggle('on',x===b);document.getElementById(x.dataset.s).classList.toggle('on',x===b);});};});</script></main>
 <footer class="ft"><div class="wrap"><img src="img/logo_h.png" alt="두번째성장">
 <p>두번째 인생, 두번째 선택. 먼저 그 길을 걸어본 사람을 만나는 곳이에요.</p>
-<div class="lk"><a href="profile.html">빛토 프로필</a><a href="#" data-soon="시연판이라 카카오톡 채널로 연결하지 않아요. 오픈 때 두번째성장 채널로 연결돼요.">빛토에게 카톡 질문</a><a href="#" data-modal="m-suggest">궁금한 직업 제안하기</a><a href="consult.html">1:1 상담 신청</a></div>
+<div class="lk"><a href="profile.html">빛토 프로필</a><a href="#" data-soon="시연판이라 카카오톡 채널로 연결하지 않아요. 오픈 때 두번째성장 카카오톡 채널로 연결돼요.">카카오톡 채널로 물어보기</a><a href="#" data-modal="m-suggest">궁금한 직업 제안하기</a><a href="consult.html">1:1 원데이 컨설팅</a></div>
 <p style="margin-top:14px">사업자 정보, 이용약관, 개인정보처리방침은 오픈 전에 채워요.</p></div></footer>
 
 <div class="modal" id="m-group"><div class="box"><button class="x" aria-label="닫기">&times;</button>
 <p class="kick">그룹 과정</p><h3 style="margin-top:6px">그룹 개설 알림 받기</h3>
-<p class="sub">희망하는 분이 개설 기준만큼 모이면, 일정과 수강료를 먼저 알려드려요. 지금 신청해도 결제는 없어요.</p>
+<p class="sub">20명이 모이면 일정과 수강료를 먼저 알려드려요. 지금 신청해도 결제는 없어요.</p>
 <form><div class="fld"><label>받을 방법</label><div class="seg"><label><input type="radio" name="g" checked> 카카오톡</label><label><input type="radio" name="g"> 문자</label></div></div>
 <div class="fld"><label for="gp">휴대폰 번호</label><input id="gp" type="tel" placeholder="010-0000-0000"></div>
 <label class="agree"><input type="checkbox" checked><span>(필수) 그룹 개설 안내를 위해 번호를 받아요. 개설 안내 외에는 쓰지 않아요.</span></label>
 <button class="btn" type="submit">그룹 개설 알림 받기</button></form>
-<div class="mdone" style="display:none"><h3 style="margin-top:14px">알림 신청이 됐어요</h3><p class="sub">개설 기준을 채우면 일정과 수강료를 카카오톡으로 먼저 알려드려요.</p></div></div></div>
+<div class="mdone" style="display:none"><h3 style="margin-top:14px">알림 신청이 됐어요</h3><p class="sub">20명이 모이면 일정과 수강료를 카카오톡으로 먼저 알려드려요.</p></div></div></div>
 
 <div class="modal" id="m-job"><div class="box"><button class="x" aria-label="닫기">&times;</button>
 <p class="kick">인터뷰 준비 중</p><h3 style="margin-top:6px" data-title>이 직업 공개 알림 받기</h3>
@@ -53,7 +53,7 @@
 <p class="sub">만나고 싶은 직업이나 사람을 알려주세요. 다음 인터뷰를 준비할 때 참고할게요.</p>
 <form><div class="fld"><label for="sj">궁금한 직업</label><input id="sj" type="text" placeholder="예: 플로리스트, 반찬가게 사장님"></div>
 <div class="fld"><label for="sw">궁금한 점 (선택)</label><textarea id="sw" placeholder="예: 아이 하교 시간에 맞춰 할 수 있는지"></textarea></div>
-<p class="note">연락처는 받지 않아요. 답을 받고 싶으면 아래 카톡 질문을 이용해 주세요.</p>
+<p class="note">연락처는 받지 않아요. 답을 받고 싶으면 아래 카카오톡 채널로 물어보세요.</p>
 <button class="btn" type="submit">제안 보내기</button></form>
 <div class="mdone" style="display:none"><h3 style="margin-top:14px">제안 고마워요</h3><p class="sub">다음 인터뷰 주제를 정할 때 꼭 볼게요.</p></div></div></div>
 <script>
