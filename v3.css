@@ -568,3 +568,5 @@ main{overflow-x:clip}
 .bcard{margin-top:14px;max-width:640px}
 .bcard .btn{width:100%}
 @media(min-width:900px){.bcard .btn{width:auto}}
+/* 안내창이 투명해진 뒤에도 아래 버튼을 덮어 누르기를 막던 문제 (12/8) */
+.toast{pointer-events:none}
