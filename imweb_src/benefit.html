@@ -583,10 +583,10 @@
 <div style="max-width:760px"><div class="benef lt">
 <div><p class="when">라이브 당일, 후반에 드려요</p><ul><li>도매몰 3% 할인</li><li>마진계산기</li></ul></div>
 <div><p class="when">라이브가 끝난 뒤에 드려요</p><ul><li>AI 상세페이지 제작 프로그램 1개월 이용권</li><li>주문, 고객 문의 자동 처리 프로그램 1개월 이용권</li></ul></div></div></div>
-<div class="state" aria-label="시연용 상태 바꾸기"><span style="align-self:center;color:var(--mute)">시연용 화면 바꾸기:</span><button class="on" data-s="b0">로그인 전</button><button data-s="b1">로그인 후</button></div>
+
 <div class="lv on" id="b0"><div class="card w bcard"><h3>회원만 신청할 수 있어요</h3><p class="sub">가입은 1분이면 돼요. 가입하면 바로 신청 화면으로 돌아와요.</p>
 <div class="acts"><a class="btn" href="#" data-login>로그인하고 신청하기<span class="ar">&rarr;</span></a></div></div></div>
-<div class="lv" id="b1"><div class="card w bcard" id="bask"><p class="note" style="margin-top:0">해피맘님으로 로그인했어요</p><h3 style="margin-top:4px">4가지 혜택, 한 번에 신청해요</h3>
+<div class="lv" id="b1"><div class="card w bcard" id="bask"><p class="note" style="margin-top:0">로그인했어요</p><h3 style="margin-top:4px">4가지 혜택, 한 번에 신청해요</h3>
 <div class="acts"><button class="btn" type="button" data-apply>무료 혜택 신청하기</button></div></div>
 <div class="done" id="bdone"><div class="card w"><span class="pill">신청 완료</span><h2 style="margin-top:10px">신청이 완료됐어요</h2>
 <p class="sub">라이브 알림도 카카오톡으로 보내 드려요.</p>
@@ -594,8 +594,8 @@
 <div class="r"><b>AI 상세페이지, 자동 처리 이용권</b><span>라이브가 끝난 뒤</span><span>오픈채팅방 링크, 비밀번호는 라이브에서</span></div></div>
 <div class="acts"><a class="btn line" href="/live">라이브 일정 다시 보기</a></div></div></div></div>
 <script>
-document.querySelectorAll('.state button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.state button').forEach(function(x){x.classList.toggle('on',x===b);document.getElementById(x.dataset.s).classList.toggle('on',x===b);});};});
-document.querySelector('[data-login]').addEventListener('click',function(e){e.preventDefault();toast('시연판이라 실제 로그인은 하지 않아요. 로그인 뒤 화면을 보여 드려요.');document.querySelector('.state button[data-s=b1]').click();});
+(function(){var on=!!window.MEMBER_UID;document.getElementById('b0').classList.toggle('on',!on);document.getElementById('b1').classList.toggle('on',on);})();
+document.querySelector('[data-login]').addEventListener('click',function(e){e.preventDefault();if(typeof window.redirectToLoginPage==='function'){window.redirectToLoginPage();}else{location.href='/login';}});
 document.querySelector('[data-apply]').addEventListener('click',function(){document.getElementById('bask').style.display='none';var d=document.getElementById('bdone');d.classList.add('on');d.scrollIntoView({behavior:'smooth',block:'start'});});
 </script></section></main>
 
