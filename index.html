@@ -10,6 +10,8 @@
 .hv-h span{display:block}
 .hv-sub{font-size:15.5px;color:var(--ink2);margin-top:8px;line-height:1.45}
 .hv .hv-go{width:100%;margin-top:16px}
+.hv .hv-go2{width:100%;margin-top:8px}.hv-a .hv-go2{order:6}
+@media (max-width:899px) and (max-height:620px){.hv.hv-a .hv-film{height:190px}}
 .hv-film{position:relative;overflow:hidden;background:var(--peach);cursor:pointer}
 .hv-f{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .7s ease}
 .hv-f.hv-cur{opacity:1;z-index:2}
@@ -63,7 +65,8 @@
  .hv-h{font-size:44px;line-height:1.24;margin-top:10px}
  .hv-kick{font-size:16px}
  .hv-sub{font-size:18px;margin-top:12px}
- .hv .hv-go{width:auto;margin-top:26px;min-height:60px;font-size:18px;padding:0 32px}
+ .hv .hv-go{width:auto;margin-top:26px;min-height:60px;font-size:18px;padding:0 28px}
+ .hv .hv-go2{width:auto;margin-top:26px;margin-left:8px;min-height:60px;font-size:17px;padding:0 22px}
  .hv-who{font-size:14.5px}.hv-q{font-size:19px}
  .hv-a{padding:40px 0 44px}
  .hv-a .hv-in{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:center;max-width:1120px;margin:0 auto;padding:0 36px}
@@ -92,7 +95,7 @@
 <nav class="menu"><a href="find.html">두번째 길찾기</a><a href="job-food.html">직업 체험</a><a href="story.html">두번째 이야기</a><a href="about.html">브랜드 소개</a></nav><button class="burger" aria-label="메뉴" onclick="document.querySelector('.drawer').classList.toggle('open')"><i></i><i></i><i></i></button></div>
 <nav class="drawer"><a href="find.html">두번째 길찾기</a><a href="job-food.html">직업 체험</a><a href="story.html">두번째 이야기</a><a href="about.html">브랜드 소개</a></nav></header>
 <main>
-<section class="hv hv-a" data-hv><div class="hv-in"><div class="hv-copy"><p class="hv-kick" data-k></p><h1 class="hv-h" data-h></h1><p class="hv-sub" data-s></p><a class="btn hv-go" href="find.html">1분 만에 내게 맞는 일 찾기<span class="ar">&rarr;</span></a></div>
+<section class="hv hv-a" data-hv><div class="hv-in"><div class="hv-copy"><p class="hv-kick" data-k></p><h1 class="hv-h" data-h></h1><p class="hv-sub" data-s></p><a class="btn hv-go" href="find.html">1분 만에 내게 맞는 일 찾기<span class="ar">&rarr;</span></a><a class="btn line hv-go2" href="job-food.html">무료 직업체험 알아보기</a></div>
 <div class="hv-film" title="누르면 다음 사람"><figure class="hv-f hv-cur"><img src="img/hero_p1.webp" alt="노트북 앞에서 웃으며 새 일을 시작하는 40대 엄마" style="object-position:46% 40%"></figure><figure class="hv-f"><img src="img/hero_p2.webp" alt="가방 사진을 찍으며 브랜드 리셀을 하는 50대 주부" style="object-position:52% 35%"></figure><figure class="hv-f"><img src="img/hero_p3.webp" alt="퇴근 후 영상 자동화로 수입을 만드는 30대 직장인" style="object-position:62% 35%"></figure><figure class="hv-f hv-tri"><img src="img/hero_p1.webp" alt="" style="object-position:50% 30%"><img src="img/hero_p2.webp" alt="" style="object-position:50% 30%"><img src="img/hero_p3.webp" alt="" style="object-position:50% 30%"></figure><div class="hv-say"><p class="hv-who" data-w></p><p class="hv-q" data-q></p></div><div class="hv-bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div></div></section>
 
 <section class="wrap sec"><p class="kick">혹시 요즘</p><h2 style="margin-top:6px">이런 걱정, 있으세요?</h2>
