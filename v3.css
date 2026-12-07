@@ -513,3 +513,11 @@ main{overflow-x:clip}
 @media(min-width:900px){.nlist a{grid-template-columns:96px 1fr 44px}.nlist .th{width:96px;height:96px}}
 
 @media(prefers-reduced-motion:reduce){.flow .fl-line i,.flow .fs .fi,.flow .fs b em,.wz-il img,.lv-badge i,.lv-steps div::before,.lv-steps em{animation:none!important}.flow .fl-line i{opacity:0}}
+
+/* 12/7 강조 연결 문장 */
+.bridge-em{margin-top:28px;max-width:560px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--peach2);border-left:6px solid var(--coral);border-radius:16px;padding:20px 22px;box-shadow:0 6px 18px rgba(201,71,63,.08)}
+.bridge-em p{margin:0;font-size:21px;font-weight:800;color:var(--navy);line-height:1.45}
+.bridge-em b{color:var(--coral2);background:linear-gradient(transparent 62%,var(--peach) 62%)}
+.bridge-em i{font-style:normal;color:var(--coral);font-size:24px;font-weight:800;flex:none}
+@media(max-width:600px){.bridge-em p{font-size:19px}}
+.gal{scroll-padding-left:20px}
