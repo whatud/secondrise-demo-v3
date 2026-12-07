@@ -247,3 +247,269 @@ h3{font-size:20px;line-height:1.4;font-weight:800;color:var(--navy)}
 main>section:first-child>:is(.crumb,h1,.lead,.tabs,.state){animation:up .75s cubic-bezier(.2,.7,.2,1) both}
 main>section:first-child>h1{animation-delay:.1s}main>section:first-child>.lead{animation-delay:.2s}main>section:first-child>:is(.tabs,.state){animation-delay:.3s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
+/* v4: 실제 사진, 짧은 글, 옆으로 넘기는 카드 */
+.photo{position:relative}
+.chip{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.95);color:var(--navy);font-size:13px;font-weight:800;padding:5px 11px;border-radius:999px;z-index:2}
+.hero .photo{aspect-ratio:4/3}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -20px 0;padding:0 20px 6px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 80%;scroll-snap-align:start;margin:0}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--peach2)}
+.gal figcaption{font-size:15px;color:var(--ink2);margin-top:8px;font-weight:700}
+.gal.rev figure{flex-basis:64%}
+.gal.rev img{aspect-ratio:3/4;object-fit:cover;object-position:top;background:#fff;border:1px solid var(--line)}
+.swipe{font-size:14px;color:var(--mute);margin-top:8px;font-weight:700}
+@media(min-width:900px){.gal{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0 0;padding:0;overflow:visible}.gal.three,.gal.rev{grid-template-columns:repeat(3,1fr)}.swipe{display:none}}
+.person{display:grid;gap:20px;margin-top:20px;align-items:center}
+@media(min-width:900px){.person{grid-template-columns:.8fr 1.2fr;gap:40px}}
+.person .photo{aspect-ratio:1/1;max-width:460px}
+.big{font-size:54px;font-weight:800;color:var(--coral);letter-spacing:-.045em;line-height:1.1;margin-top:14px}
+.big small{font-size:24px;color:var(--navy);margin-left:2px}
+@media(min-width:900px){.big{font-size:72px}}
+.cases .n{font-size:28px}
+.after{display:none}.after.on{display:block;animation:up .6s both}
+.rphoto{aspect-ratio:16/9;margin-top:14px}
+.video{margin-top:20px}.video img{opacity:.78}
+
+/* 12/7 13시 JY: 머리글("4년 뒤, 지금", "혹시 요즘")이 너무 작다 -> 키우고 앞에 짧은 선 */
+.kick{font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";flex:0 0 26px;height:3px;border-radius:2px;background:currentColor;transform-origin:left;transition:transform .6s .25s cubic-bezier(.2,.8,.2,1)}
+.crumb{font-size:17px}.tl .no{font-size:17px}.chip{font-size:14px}
+@media(min-width:900px){.kick{font-size:22px}}
+
+main{overflow-x:clip}
+/* 12/7 13시 JY: 애니메이션이 다 똑같다 -> 구역마다 다른 움직임 (끝 상태는 모두 제자리) */
+.js .rv.in{opacity:1!important;transform:none!important;filter:none!important}
+.js .kick.rv::before{transform:scaleX(0)}.js .kick.rv.in::before{transform:scaleX(1)}
+.js .kick.rv{transform:translateX(-14px)}
+/* 제목: 아래에서 밀려 올라오며 드러남 */
+.js .sec h2.rv{clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1),clip-path .8s cubic-bezier(.2,.8,.2,1)}
+.js .sec h2.rv.in{clip-path:inset(0 0 -20% 0)}
+/* 고민 말풍선: 좌우 번갈아 톡 튀어나옴 */
+.js .worry p.rv{transform:translateX(-36px) rotate(-3deg) scale(.9);transition:opacity .4s,transform .6s cubic-bezier(.34,1.56,.64,1)}
+.js .worry p.rv:nth-child(even){transform:translateX(36px) rotate(3deg) scale(.9)}
+/* 사람 사진: 동그랗게 열림, 글은 오른쪽에서 */
+.js .person .photo.rv{clip-path:circle(0% at 50% 50%);transform:none;transition:opacity .3s,clip-path 1s cubic-bezier(.2,.8,.2,1)}
+.js .person .photo.rv.in{clip-path:circle(75% at 50% 50%)}
+.js .person>div:not(.photo).rv{transform:translateY(16px);filter:blur(10px);transition:opacity .6s,transform .8s,filter .9s}
+/* 큰 숫자: 작게 있다가 통 튀며 커짐 (숫자 올라가기와 함께) */
+.js .big.rv{transform:scale(.55);transform-origin:left bottom;transition:opacity .3s,transform .8s cubic-bezier(.34,1.56,.64,1)}
+/* 사례 카드: 아래에서 뒤집히며 세워짐 */
+.js .cases .card.rv{transform:perspective(700px) rotateX(70deg);transform-origin:center bottom;transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
+/* 카톡 후기: 던져 놓은 카드처럼 기울어 들어옴 */
+.js .gal.rev figure.rv{transform:translateY(50px) rotate(6deg);transition:opacity .5s,transform .7s cubic-bezier(.34,1.4,.64,1)}
+.js .gal.rev figure.rv:nth-child(2){transform:translateY(50px) rotate(-5deg)}
+/* 현장 사진 줄: 오른쪽에서 밀려 들어옴 (옆으로 넘기라는 신호) */
+.js .gal:not(.rev) figure.rv{transform:translateX(90px);transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
+/* 사진 한 장: 왼쪽부터 커튼처럼 열림 */
+.js .sec>.photo.rv,.js .card .photo.rv{clip-path:inset(0 100% 0 0 round 16px);transform:none;transition:opacity .2s,clip-path 1s cubic-bezier(.7,0,.2,1)}
+.js .sec>.photo.rv.in,.js .card .photo.rv.in{clip-path:inset(0 0 0 0 round 16px)}
+/* 어두운 라이브 구역: 작게 있다가 화면 가득 펼쳐짐 */
+.js .dark.rv{transform:scale(.88);border-radius:48px;transition:opacity .5s,transform .9s cubic-bezier(.2,.8,.2,1),border-radius .9s}
+.js .dark.rv.in{border-radius:24px}
+/* 라이브 단계: 하나씩 퐁 */
+.js .steps3 div.rv,.js .weeks div.rv{transform:scale(.6);transition:opacity .3s,transform .55s cubic-bezier(.34,1.7,.64,1)}
+/* 다음 단계 목록: 왼쪽에서 차례로 */
+.js .nlist a.rv,.js .tl .it.rv{transform:translateX(-44px);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+/* 12/7 13:15 세 가지에 "이런 분께" 줄, 구역 사이 다리 문장, 빛토 뜻 */
+.nlist .w{grid-column:1;font-size:14.5px;font-weight:800;color:var(--coral);margin-bottom:2px}
+.bridge{margin-top:26px;font-size:19px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:8px}
+.bridge i{font-style:normal;color:var(--coral);display:inline-block;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.def{margin-top:12px;background:var(--peach);border-radius:14px;padding:12px 14px;font-size:15.5px;color:var(--ink2);line-height:1.5}
+.def b{color:var(--coral);margin-right:6px}
+.steps3.num div{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy)}
+.steps3.num b{flex:0 0 32px;height:32px;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.gal{margin-top:22px}
+/* 직업 체험 첫 화면: 네 가지 일 카드 (12/7 JY "들어가면 전체 카드가 올라와야") */
+.jtop{padding-top:30px}
+.jtop .lead{margin-top:8px}
+.jgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+@media(min-width:900px){.jtop{padding-top:52px}.jgrid{grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}}
+.jc{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.jc:nth-child(2){animation-delay:.08s}.jc:nth-child(3){animation-delay:.16s}.jc:nth-child(4){animation-delay:.24s}
+.jc .ph{aspect-ratio:4/3;overflow:hidden;background:var(--peach2)}
+.jc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.jc:hover .ph img{transform:scale(1.05)}
+.jc .t{padding:10px 12px 13px}
+.jc .pill{font-size:12.5px;padding:2px 9px}
+.jc b{display:block;font-size:17px;font-weight:800;color:var(--navy);margin-top:7px;line-height:1.3;letter-spacing:-.03em}
+.jc .go{display:block;font-size:14px;font-weight:700;color:var(--ink2);margin-top:3px}
+.jc.on{border:2px solid var(--coral)}
+.jc.on .pill{background:var(--coral);color:#fff;border-color:var(--coral)}
+.jc.on .go{color:var(--coral)}
+@media(min-width:900px){.jc b{font-size:19px}.jc .t{padding:14px 16px 16px}}
+#food{scroll-margin-top:72px}
+/* 12/7 14시 움직임 정리 (JY "애니메이션이 너무 많고 잡다하다")
+   남기는 것 3가지: 첫 화면 한 번 떠오름 / 스크롤하면 모든 구역이 같은 방식으로 살짝 떠오름 / 프로필 숫자 올라감
+   끄는 것: 원형 열림, 카드 뒤집힘, 기울며 튐, 흐림 걷힘, 커튼, 확대 튕김, 옆에서 밀려옴, 사진 줌, 버튼 빛남과 화살표 흔들림, 계속 까딱이는 화살표, 머리글 선 그어짐, 사진 올리면 커짐 */
+.js .rv{opacity:0;transform:translateY(14px)!important;clip-path:none!important;filter:none!important;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)!important}
+.js .rv.in{opacity:1!important;transform:none!important}
+.js .dark.rv{border-radius:24px!important}
+.kick::before,.js .kick.rv::before{transform:none!important;transition:none!important}
+:is(.hero,.jhero,.prof) .photo img{animation:none!important}
+.hero .qcard{animation-delay:.3s!important}
+.btn.go1,.btn.go1 .ar{animation:none!important}
+.bridge i{animation:none!important}
+.story .photo:hover img,.jobs .card:hover .photo img,.jc:hover .ph img{transform:none!important}
+.jc{animation:up .55s .2s cubic-bezier(.2,.7,.2,1) both!important}
+.opts button{animation:none!important}
+.js .gal figure.rv{opacity:1!important;transform:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.jc{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.js .rv{clip-path:none!important;transform:none!important;opacity:1!important}.kick::before{transform:none!important}}
+/* 12/7 15시 JY: 소제목 앞 줄표는 AI 같아서 뺀다 (사이트 전체) */
+.kick::before{display:none!important}.kick{gap:0}
+/* 12/7 15시 JY: 첫 화면은 빠른 캐러셀로 바로 움직이게. 40대 엄마 -> 50대 주부 -> 30대 직장인, 2.2초마다 */
+.hero .photo.pc{aspect-ratio:4/3;overflow:hidden;border-radius:22px;background:#EFE6DC;cursor:pointer}
+.pc figure{position:absolute;inset:0;margin:0;transform:translateX(100%);transition:transform .5s cubic-bezier(.7,0,.25,1)}
+.pc figure.on{transform:none;z-index:2}
+.pc figure.out{transform:translateX(-100%);z-index:1}
+.pc figure img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .photo.pc figure.on img{animation:pcz 2.6s ease-out both!important}
+@keyframes pcz{from{transform:scale(1.09)}to{transform:scale(1)}}
+.pc figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);border-radius:14px;padding:10px 14px;max-width:calc(100% - 24px)}
+.pc figcaption b{display:block;color:var(--coral);font-size:14px;font-weight:800}
+.pc figcaption span{display:block;color:var(--navy);font-size:16px;font-weight:800;letter-spacing:-.02em}
+.pc-bars{position:absolute;left:14px;right:14px;top:14px;display:flex;gap:6px;z-index:3}
+.pc-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.45);overflow:hidden}
+.pc-bars b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.pc-bars i.done b{transform:scaleX(1)}
+.pc-bars i.on b{animation:pcbar var(--d,2.2s) linear forwards}
+@keyframes pcbar{to{transform:scaleX(1)}}
+@media(min-width:900px){.pc figcaption{left:16px;bottom:16px;padding:12px 16px}.pc figcaption span{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.hero .photo.pc figure.on img{animation:none!important}.pc figure{transition:none}}
+/* 12/7 15:15 JY: 걱정 3개를 카톡 대화처럼. 흰 말풍선이 하나씩, 점 세 개(입력 중) 뒤 글자가 타이핑됨. 한 번만 재생 */
+.kchat{margin-top:20px;background:#BACEE0;border-radius:22px;padding:18px 14px 20px;display:grid;gap:14px;max-width:560px}
+.km{display:flex;align-items:flex-start;gap:9px}
+.kav{flex:0 0 42px;width:42px;height:42px;border-radius:16px;object-fit:cover;object-position:50% 25%;background:#E5ECF3}
+.kc{min-width:0;flex:1}
+.kn{display:block;font-size:13.5px;font-weight:600;color:#3D4A57;margin:1px 0 5px 2px}
+.kr{display:flex;align-items:flex-end;gap:6px}
+.kb{position:relative;background:#fff;color:#191919;font-size:16.5px;font-weight:500;line-height:1.45;padding:9px 13px;border-radius:4px 16px 16px 16px;max-width:calc(100% - 58px);word-break:keep-all;white-space:pre-line;min-height:40px}
+.kb::before{content:"";position:absolute;left:-7px;top:0;width:9px;height:10px;background:#fff;clip-path:polygon(0 0,100% 0,100% 100%)}
+.kr time{flex:0 0 auto;font-size:11.5px;color:#56636F;padding-bottom:2px;white-space:nowrap}
+.kdots{display:inline-flex;gap:4px;padding:7px 2px 6px;vertical-align:middle}
+.kdots i{width:6px;height:6px;border-radius:50%;background:#A3AEB9;animation:kdot 1s ease-in-out infinite}
+.kdots i:nth-child(2){animation-delay:.15s}.kdots i:nth-child(3){animation-delay:.3s}
+@keyframes kdot{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-4px);opacity:1}}
+.js .kchat.wait .km{opacity:0;transform:translateY(8px)}
+.js .kchat .km{transition:opacity .3s ease,transform .35s cubic-bezier(.2,.7,.2,1)}
+.js .kchat.wait .km.k-on{opacity:1;transform:none}
+.js .kchat.wait .km:not(.k-done) time{visibility:hidden}
+@media(min-width:900px){.kchat{padding:22px 20px 24px;gap:16px}.kb{font-size:17px;white-space:normal}}
+@media(prefers-reduced-motion:reduce){.kdots i{animation:none}}
+/* 12/7 15:30 JY: 첫 화면을 "뻐렁차게, 솩, 진정성". 어두운 무대 + 큰 사진 + 자막처럼 올라오는 한마디 (hs- 고유 이름만 씀) */
+.hs{background:#16213A;color:#fff;padding:26px 0 30px;overflow:hidden}
+.hs-in{max-width:1120px;margin:0 auto;display:flex;flex-direction:column}
+.hs-copy{display:contents}
+.hs-top{order:1}.hs-film{order:2}.hs-voice{order:3}.hs .hs-go{order:4}
+.hs-top,.hs-voice{padding:0 20px}
+.hs-kick{font-size:15px;font-weight:800;color:#FF8F86;animation:hsfade .8s .1s both}
+.hs .hs-h{color:#fff;font-size:33px;line-height:1.28;margin-top:8px}
+.hs-l{display:block;overflow:hidden;padding-bottom:.06em}
+.hs-l i{display:block;font-style:normal;animation:hsl .95s cubic-bezier(.16,.84,.3,1) both}
+.hs-h .hs-l:nth-child(2) i{animation-delay:.13s}.hs-h .hs-l:nth-child(3) i{animation-delay:.26s}
+@keyframes hsl{from{transform:translateY(108%)}to{transform:none}}
+@keyframes hsfade{from{opacity:0}to{opacity:1}}
+.hs-film{position:relative;margin-top:22px;height:282px;overflow:hidden;background:#0E1626;cursor:pointer;animation:hsfade .9s .25s both}
+.hs-f{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .65s ease}
+.hs-f.hs-cur{opacity:1;z-index:2}
+.hs-f img{width:100%;height:100%;object-fit:cover;display:block}
+.hs-one.hs-cur img{animation:hsz 4.4s cubic-bezier(.1,.85,.25,1) both}
+@keyframes hsz{from{transform:scale(1.24) translateX(3%)}to{transform:none}}
+.hs-tri{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#16213A}
+.hs-tri img{min-width:0}
+.hs-tri.hs-cur img{animation:hsup .9s cubic-bezier(.16,.84,.3,1) both}
+.hs-tri.hs-cur img:nth-child(2){animation-delay:.14s}.hs-tri.hs-cur img:nth-child(3){animation-delay:.28s}
+@keyframes hsup{from{transform:translateY(102%)}to{transform:none}}
+.hs-bars{position:absolute;left:14px;right:14px;top:12px;display:flex;gap:5px;z-index:5}
+.hs-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.hs-bars b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.hs-bars i.hs-done b{transform:scaleX(1)}
+.hs-bars i.hs-run b{animation:hsbar var(--d,3.8s) linear forwards}
+@keyframes hsbar{to{transform:scaleX(1)}}
+.hs-voice{margin-top:18px;min-height:96px}
+.hs-who{font-size:14.5px;font-weight:700;color:#FF8F86;animation:hsfade .6s .1s both}
+.hs-q{font-size:23px;font-weight:800;line-height:1.36;letter-spacing:-.035em;margin-top:4px}
+.hs-q .hs-l:nth-child(1) i{animation-delay:.2s}.hs-q .hs-l:nth-child(2) i{animation-delay:.32s}
+.hs .hs-go{margin:20px 20px 0;animation:hsfade .8s .5s both}
+.hs-paused *{animation-play-state:paused!important}
+@media(min-width:900px){
+.hs{padding:64px 0 72px}
+.hs-in{display:grid;grid-template-columns:1fr 1.08fr;column-gap:56px;align-items:center;padding:0 36px}
+.hs-copy{display:flex;flex-direction:column;align-items:flex-start}
+.hs-top,.hs-voice{padding:0}
+.hs .hs-h{font-size:52px;line-height:1.22;margin-top:12px}
+.hs-film{margin-top:0;height:560px;border-radius:24px}
+.hs-voice{margin-top:36px;min-height:0}
+.hs-who{font-size:16px}
+.hs-q{font-size:30px;margin-top:6px}
+.hs .hs-go{margin:32px 0 0}
+.hs-bars{left:20px;right:20px;top:18px}.hs-tri img:nth-child(3){object-position:47% 30%!important}}
+@media(prefers-reduced-motion:reduce){.hs *{animation:none!important;transition:none!important}}
+
+/* ===== v5: 2D 일러스트 인포그래픽 ===== */
+/* 하루 3단계 흐름 */
+.flow{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.fs{position:relative;text-align:center}
+.fi{aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:#FFF9F3;border:2px solid var(--line);transition:border-color .35s,transform .35s,box-shadow .35s}
+.fi img{width:100%;height:100%;object-fit:cover;display:block}
+.fs b{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px;font-size:15.5px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.3}
+.fs b em{position:relative;z-index:2;font-style:normal;flex:0 0 24px;width:24px;height:24px;box-shadow:0 0 0 4px var(--cream);border-radius:50%;background:var(--peach2);color:var(--coral);font-size:13px;display:flex;align-items:center;justify-content:center;transition:background .35s,color .35s}
+.fs span{display:block;font-size:13.5px;color:var(--mute);margin-top:3px;line-height:1.35}
+.fl-line{position:absolute;left:16.67%;right:16.67%;top:var(--mid,70%);height:0;border-top:2px dashed #E9BBA6;z-index:1}
+.fl-line i{position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 5px rgba(201,71,63,.18);opacity:0}
+@media(max-width:899px){.fs b{gap:4px;font-size:14.5px}.fs span{font-size:12.5px}.fi{border-radius:16px}}
+@media(min-width:900px){.flow{gap:28px;max-width:860px}.fs b{font-size:18px}.fs span{font-size:15px}}
+/* 보일 때만 반복: 점이 1->2->3 으로 가고, 그 칸이 떠오름 (한 바퀴 6초) */
+.flow.play .fl-line i{animation:flDot 6s cubic-bezier(.5,0,.3,1) infinite}
+.flow.play .fs .fi{animation:flUp 6s ease-in-out infinite}
+.flow.play .fs b em{animation:flNum 6s ease-in-out infinite}
+.flow.play .fs:nth-child(3) .fi,.flow.play .fs:nth-child(3) b em{animation-delay:2s}
+.flow.play .fs:nth-child(4) .fi,.flow.play .fs:nth-child(4) b em{animation-delay:4s}
+@keyframes flDot{0%{left:0;opacity:0}5%{opacity:1}30%{left:calc(50% - 6px)}36%{left:calc(50% - 6px)}63%{left:calc(100% - 12px)}88%{left:calc(100% - 12px);opacity:1}96%,100%{left:calc(100% - 12px);opacity:0}}
+@keyframes flUp{0%,30%,100%{transform:none;border-color:var(--line);box-shadow:none}6%,24%{transform:translateY(-6px);border-color:var(--coral);box-shadow:0 10px 22px rgba(201,71,63,.16)}}
+@keyframes flNum{0%,30%,100%{background:var(--peach2);color:var(--coral)}6%,24%{background:var(--coral);color:#fff}}
+
+/* 걱정: 생각하는 그림 + 말풍선 */
+.wz{display:grid;gap:16px;margin-top:18px;align-items:center}
+.wz-il{width:min(300px,82%);margin:0 auto;aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:#FFF9F3;border:2px solid var(--line)}
+.wz-il img{width:100%;height:100%;object-fit:cover;display:block}
+.wz .worry,.wz .kchat{margin-top:0}
+.wz.play .wz-il img,.wz-il.play img{animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1.02)}50%{transform:translateY(-5px) scale(1.04)}}
+@media(min-width:900px){.wz{grid-template-columns:280px 1fr;gap:36px}.wz-il{width:100%}.wz .worry{grid-template-columns:1fr}}
+
+/* 라이브: 그림 + 배지 + 진행 단계 */
+.lv-il{position:relative;margin-top:20px;border-radius:20px;overflow:hidden;background:#FFF9F3;max-width:460px}
+.lv-il img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.lv-il.lt{border:1px solid var(--line)}
+.lv-badge{position:absolute;left:50%;top:6.5%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:var(--coral);color:#fff;font-size:14px;font-weight:800;padding:5px 13px 5px 11px;border-radius:999px;letter-spacing:-.02em}
+.lv-badge i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.lv-steps{display:grid;gap:8px;margin-top:16px}
+.lv-steps div{position:relative;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border-radius:14px;padding:13px 16px;overflow:hidden}
+.lv-steps div::before{content:"";position:absolute;inset:0;background:rgba(255,180,168,.20);transform:scaleX(0);transform-origin:left}
+.lv-steps em{position:relative;font-style:normal;flex:0 0 26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.5);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.lv-steps b{position:relative;color:#fff;font-size:16px}
+.lv-steps.play div::before{animation:fillbar 6s ease-in-out infinite}
+.lv-steps.play div:nth-child(2)::before{animation-delay:.9s}
+.lv-steps.play div:nth-child(3)::before{animation-delay:1.8s}
+.lv-steps.play em{animation:okNum 6s ease-in-out infinite}
+.lv-steps.play div:nth-child(2) em{animation-delay:.9s}
+.lv-steps.play div:nth-child(3) em{animation-delay:1.8s}
+@keyframes fillbar{0%{transform:scaleX(0)}14%,78%{transform:scaleX(1)}92%,100%{transform:scaleX(0)}}
+@keyframes okNum{0%,8%{background:transparent;border-color:rgba(255,255,255,.5)}14%,78%{background:var(--coral);border-color:var(--coral)}92%,100%{background:transparent;border-color:rgba(255,255,255,.5)}}
+@media(min-width:900px){.dark .lv-il{float:right;width:40%;margin:0 0 0 32px}.lv-steps{max-width:52%}}
+
+/* 상품 3가지: 그림 썸네일 */
+.nlist a{grid-template-columns:72px 1fr 40px;gap:2px 14px;padding-left:16px}
+.nlist .th{grid-column:1;grid-row:1/5;width:72px;height:72px;border-radius:18px;overflow:hidden;background:#FFF9F3;border:1px solid var(--line);align-self:center}
+.nlist .th img{width:100%;height:100%;object-fit:cover;display:block}
+.nlist .th.m img{transform:scale(1.3);transform-origin:40% 28%}
+.nlist .w,.nlist .t,.nlist .d,.nlist .p{grid-column:2}
+.nlist .go{grid-column:3;grid-row:1/5}
+@media(min-width:900px){.nlist a{grid-template-columns:96px 1fr 44px}.nlist .th{width:96px;height:96px}}
+
+@media(prefers-reduced-motion:reduce){.flow .fl-line i,.flow .fs .fi,.flow .fs b em,.wz-il img,.lv-badge i,.lv-steps div::before,.lv-steps em{animation:none!important}.flow .fl-line i{opacity:0}}
