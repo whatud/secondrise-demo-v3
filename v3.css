@@ -570,3 +570,6 @@ main{overflow-x:clip}
 @media(min-width:900px){.bcard .btn{width:auto}}
 /* 안내창이 투명해진 뒤에도 아래 버튼을 덮어 누르기를 막던 문제 (12/8) */
 .toast{pointer-events:none}
+
+/* kakao-inline-1208: 문장 안 카톡 링크는 줄 높이를 늘리지 않고 누르는 영역만 넓힌다 */
+.note .tlink,details p .tlink{display:inline;min-height:0;padding:10px 0}
