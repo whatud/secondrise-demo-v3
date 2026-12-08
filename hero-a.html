@@ -1,0 +1,268 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>지금 내 생활에서, 어떤 일을 시작할 수 있을까요? | 두번째성장</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="v3.css"><script>document.documentElement.classList.add('js')</script>
+<style id="hv-css">
+/* 12/7 18시 첫 화면 시안: 남색 배경 없음, 첫 화면 안에 버튼. 움직임은 떠오름 한 가지 */
+.hv{background:var(--cream);color:var(--ink);overflow:hidden}
+.hv-kick{font-size:14.5px;font-weight:800;color:var(--coral)}
+.hv-h{font-size:27px;line-height:1.3;letter-spacing:-.04em;color:var(--navy);margin-top:6px}
+.hv-h span{display:block}
+.hv-sub{font-size:15.5px;color:var(--ink2);margin-top:8px;line-height:1.45}
+.hv .hv-go{width:100%;margin-top:16px}
+.hv .hv-go2{width:100%;margin-top:8px}.hv-a .hv-go2{order:6}
+@media (max-width:899px) and (max-height:620px){.hv.hv-a .hv-film{height:190px}}
+.hv-film{position:relative;overflow:hidden;background:var(--peach);cursor:pointer}
+.hv-f{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .7s ease}
+.hv-f.hv-cur{opacity:1;z-index:2}
+.hv-f img{width:100%;height:100%;object-fit:cover;display:block}
+.hv-tri{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--cream)}
+.hv-tri img{min-width:0}
+.hv-bars{position:absolute;left:16px;right:16px;bottom:10px;display:flex;gap:4px;z-index:6;opacity:.7}
+.hv-bars i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.4);overflow:hidden}
+.hv-bars b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.hv-bars i.hv-done b{transform:scaleX(1)}
+.hv-bars i.hv-run b{animation:hvbar var(--d,4.8s) linear forwards}
+@keyframes hvbar{to{transform:scaleX(1)}}
+@keyframes hvup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hv-say{z-index:5}
+.hv-who{font-size:13px;font-weight:800;color:var(--coral)}
+.hv-q{font-size:16.5px;font-weight:800;line-height:1.4;letter-spacing:-.03em;color:var(--ink);margin-top:2px}
+.hv-say.hv-new{animation:hvup .6s cubic-bezier(.16,.84,.3,1) both}
+.hv-in>*,.hv-copy>*,.hv-sheet>*{animation:hvup .7s cubic-bezier(.16,.84,.3,1) both}
+.hv-copy>*:nth-child(2),.hv-sheet>*:nth-child(2),.hv-c .hv-h{animation-delay:.08s}
+.hv-copy>*:nth-child(3),.hv-sheet>*:nth-child(3),.hv-c .hv-sub{animation-delay:.16s}
+.hv-paused *{animation-play-state:paused!important}
+
+/* A: 크림 바탕 + 둥근 사진 카드 + 흰 말풍선 */
+.hv-a{padding:18px 0 22px}
+.hv-a .hv-in{display:flex;flex-direction:column;padding:0 20px}
+.hv-a .hv-copy{display:contents}
+.hv-a .hv-kick{order:1}.hv-a .hv-h{order:2}.hv-a .hv-sub{order:3}.hv-a .hv-film{order:4}.hv-a .hv-go{order:5}
+.hv-a .hv-film{margin-top:14px;height:clamp(200px,33vh,250px);border-radius:20px}
+.hv-a .hv-say{position:absolute;left:12px;right:12px;bottom:22px;background:#fff;border-radius:16px 16px 16px 4px;padding:9px 13px 10px;box-shadow:0 4px 14px rgba(31,47,77,.12)}
+
+/* B: 위 사진 꽉 차게 + 아래 크림 시트가 올라와 덮음 */
+.hv-b{padding:0 0 22px;background:var(--cream)}
+.hv-b .hv-in{display:flex;flex-direction:column}
+.hv-b .hv-film{height:clamp(220px,37vh,290px)}
+.hv-b .hv-say{position:absolute;left:14px;bottom:30px;max-width:calc(100% - 28px);background:#fff;border-radius:16px 16px 16px 4px;padding:8px 13px 9px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.hv-b .hv-bars{bottom:auto;top:12px}
+.hv-b .hv-sheet{position:relative;z-index:7;margin-top:-18px;background:var(--cream);border-radius:22px 22px 0 0;padding:20px 20px 0}
+
+/* C: 글자 먼저 + 동그란 얼굴 세 개 */
+.hv-c{padding:22px 0 24px;background:linear-gradient(180deg,var(--cream) 0%,var(--cream) 55%,var(--peach) 100%)}
+.hv-c .hv-in{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px}
+.hv-c .hv-avs{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px;cursor:pointer}
+.hv-av{width:74px;height:74px;border-radius:50%;padding:0;border:3px solid transparent;background:var(--peach);overflow:hidden;transition:width .5s ease,height .5s ease,border-color .5s ease,opacity .5s ease;opacity:.55;cursor:pointer}
+.hv-av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.hv-av.hv-cur{width:104px;height:104px;border-color:var(--coral);opacity:1}
+.hv-c.hv-all .hv-av{width:88px;height:88px;opacity:1;border-color:var(--coral)}
+.hv-c .hv-say{margin-top:14px;background:#fff;border-radius:16px;padding:10px 16px 11px;box-shadow:0 4px 14px rgba(31,47,77,.1);min-height:66px;width:100%;max-width:360px}
+.hv-c .hv-go{max-width:360px}
+
+@media (min-width:900px){
+ .hv-h{font-size:44px;line-height:1.24;margin-top:10px}
+ .hv-kick{font-size:16px}
+ .hv-sub{font-size:18px;margin-top:12px}
+ .hv .hv-go{width:auto;margin-top:26px;min-height:60px;font-size:18px;padding:0 28px}
+ .hv .hv-go2{width:auto;margin-top:26px;margin-left:8px;min-height:60px;font-size:17px;padding:0 22px}
+ .hv-who{font-size:14.5px}.hv-q{font-size:19px}
+ .hv-a{padding:40px 0 44px}
+ .hv-a .hv-in{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:center;max-width:1120px;margin:0 auto;padding:0 36px}
+ .hv-a .hv-copy{display:block}
+ .hv-a .hv-film{margin-top:0;height:min(440px,calc(100vh - 220px));min-height:340px;border-radius:24px}
+ .hv-a .hv-say{left:18px;right:auto;max-width:80%;bottom:26px;padding:11px 16px 12px}
+ .hv-b{padding:0}
+ .hv-b .hv-in{display:grid;grid-template-columns:1fr 1.05fr;align-items:stretch;min-height:min(520px,calc(100vh - 120px))}
+ .hv-b .hv-film{order:2;height:auto;min-height:420px}
+ .hv-b .hv-sheet{order:1;margin:0;border-radius:0;padding:48px 48px 48px max(36px,calc((100vw - 1120px)/2 + 36px));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+ .hv-b .hv-say{left:24px;bottom:34px;padding:11px 16px 12px}
+ .hv-b .hv-in{grid-template-columns:1.12fr 1fr}
+ .hv-b .hv-h{font-size:40px}
+ .hv-c{padding:26px 0 30px}
+ .hv-c .hv-h{margin-top:6px}
+ .hv-c .hv-avs{gap:16px;margin-top:18px}
+ .hv-av{width:80px;height:80px}.hv-av.hv-cur{width:108px;height:108px}.hv-c.hv-all .hv-av{width:92px;height:92px}
+ .hv-c .hv-say{max-width:520px;margin-top:12px;min-height:0}
+ .hv-c .hv-go{margin-top:18px}
+}
+@media (prefers-reduced-motion:reduce){.hv *{animation:none!important;transition:none!important}.hv-bars{display:none}}
+</style>
+</head><body>
+<div class="demo">최종 시안 시연판입니다. <b>신청과 결제는 저장되지 않아요.</b></div>
+<header class="hd"><div class="in"><a class="logo" href="index.html"><img src="img/logo_h.png" alt="두번째성장 SECONDRISE"></a>
+<nav class="menu"><a href="find.html">두번째 길찾기</a><a href="job-food.html">직업 체험</a><a href="story.html">두번째 이야기</a><a href="about.html">브랜드 소개</a></nav><button class="burger" aria-label="메뉴" onclick="document.querySelector('.drawer').classList.toggle('open')"><i></i><i></i><i></i></button></div>
+<nav class="drawer"><a href="find.html">두번째 길찾기</a><a href="job-food.html">직업 체험</a><a href="story.html">두번째 이야기</a><a href="about.html">브랜드 소개</a></nav></header>
+<main>
+<section class="hv hv-a" data-hv><div class="hv-in"><div class="hv-copy"><p class="hv-kick" data-k></p><h1 class="hv-h" data-h></h1><p class="hv-sub" data-s></p><a class="btn hv-go" href="find.html">1분 만에 내게 맞는 일 찾기<span class="ar">&rarr;</span></a><a class="btn line hv-go2" href="job-food.html">무료 직업체험 알아보기</a></div>
+<div class="hv-film" title="누르면 다음 사람"><span class="ex-tag">예시 사진</span><figure class="hv-f hv-cur"><img src="img/hero_p1.webp" alt="노트북 앞에서 웃으며 새 일을 시작하는 40대 엄마" style="object-position:46% 40%"></figure><figure class="hv-f"><img src="img/hero_p2.webp" alt="가방 사진을 찍으며 브랜드 리셀을 하는 50대 주부" style="object-position:52% 35%"></figure><figure class="hv-f"><img src="img/hero_p3.webp" alt="퇴근 후 영상 자동화로 수입을 만드는 30대 직장인" style="object-position:62% 35%"></figure><figure class="hv-f hv-tri"><img src="img/hero_p1.webp" alt="" style="object-position:50% 30%"><img src="img/hero_p2.webp" alt="" style="object-position:50% 30%"><img src="img/hero_p3.webp" alt="" style="object-position:50% 30%"></figure><div class="hv-say"><p class="hv-who" data-w></p><p class="hv-q" data-q></p></div><div class="hv-bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div></div></section>
+
+<section class="wrap sec"><p class="kick">혹시 요즘</p><h2 style="margin-top:6px">이런 걱정, 있으세요?</h2>
+<div class="wz"><div class="wz-il"><img src="img/il_worry.webp" alt="시간, 아이 가방, 돼지 저금통을 떠올리며 고민하는 그림"></div>
+<div class="kchat" data-chat>
+<div class="km"><img class="kav" src="img/av_p1.webp" alt=""><div class="kc"><span class="kn">40대 엄마</span><div class="kr"><p class="kb">아이 하교 시간에 맞춰
+일할 수 있을까?</p><time>오후 3:10</time></div></div></div>
+<div class="km"><img class="kav" src="img/av_p2.webp" alt=""><div class="kc"><span class="kn">50대 주부</span><div class="kr"><p class="kb">쉰 지 오래됐는데,
+다시 할 수 있을까?</p><time>오후 10:42</time></div></div></div>
+<div class="km"><img class="kav" src="img/av_p3.webp" alt=""><div class="kc"><span class="kn">30대 직장인</span><div class="kr"><p class="kb">큰돈 들여 시작하긴 겁나요.</p><time>오후 11:58</time></div></div></div>
+</div><!--/kchat--></div>
+<p class="note ex-note">프로필 사진은 예시예요. 실제 사진으로 바꿀 자리예요.</p>
+<div class="bridge-em"><p>그 걱정에서 먼저<br><b>첫발을 내디딘 사람</b>이 있어요</p></div></section>
+
+<section class="wrap sec"><p class="kick">두번째 인생을 시작한 사람</p>
+<div class="person"><div class="photo"><span class="chip">해피쏠쏠 송다정</span><img src="img/teacher.jpg" alt="송다정 대표"></div>
+<div><h2>왕복 3시간 출퇴근하던 엄마가<br>아이 입학 앞에서 고른 일</h2>
+<p class="sub">지금은 집에서 먹거리를 팔아요. 4년째예요.</p>
+<p class="def"><b>빛토</b> 그 일을 먼저 해보고, 내 상황에서도 될지 함께 짚어주는 사람</p>
+<a class="tlink" href="profile.html" style="margin-top:10px">해피쏠쏠 프로필 보기 &rarr;</a></div></div></section>
+
+<section class="wrap sec"><p class="kick">나도 집에서 할 수 있을까?</p><h2 style="margin-top:6px">노트북 한 대로<br>이렇게 일해요</h2>
+<div class="flow" data-loop>
+<div class="fl-line"><i></i></div>
+<div class="fs"><div class="fi"><img src="img/il_s1_pick.webp" alt="노트북으로 팔 먹거리를 고르는 그림"></div><b><em>1</em>팔 물건 고르기</b><span>공급처 상품에서 골라요</span></div>
+<div class="fs"><div class="fi"><img src="img/il_s2_upload.webp" alt="고른 상품을 내 온라인 가게에 올리는 그림"></div><b><em>2</em>AI로 상세페이지<br>만들어 올리기</b><span>소개 글과 사진은 AI로 만들어요</span></div>
+<div class="fs"><div class="fi"><img src="img/il_s3_order.webp" alt="휴대폰으로 주문 알림을 받고, 공급처가 바로 배송하는 그림"></div><b><em>3</em>주문 확인하기</b><span>AI 자동화로 발주도 10분만에 처리해요</span></div></div>
+<p class="note" style="margin-top:14px">배송은 공급처가 해서, 집에 재고를 쌓지 않아요.</p>
+</section>
+
+<section class="wrap sec"><p class="kick">먼저 배운 사람들</p><h2 style="margin-top:6px">출발점은 모두 달랐어요</h2>
+<div class="cases">
+<div class="card"><p class="from">50대, 주유소 운영</p><p class="n">누적 매출 900만 원</p><p class="m">1:1 과외, 판매 시작 후 3개월</p></div>
+<div class="card"><p class="from">과일 가게 사장님</p><p class="n">온라인 월 최대 800만 원</p><p class="m">1:1 과외</p></div></div>
+<div class="gal rev">
+<figure><img src="img/kakao_6months.jpg" alt="독학으로 6개월째 매출이 없다가 강의 뒤 매출이 생겼다는 수강생 글"><figcaption>"독학 6개월, 강의 뒤 첫 매출"</figcaption></figure>
+<figure><img src="img/kakao_month_half.jpg" alt="한 달 반 만에 일상이 달라졌다는 수강생 글"><figcaption>"한 달 반 만에 달라진 일상"</figcaption></figure>
+<figure><img src="img/kakao_600_400_v.jpg" alt="강의 듣고 두 달, 두 계정 매출 600과 400이라는 수강생 글"><figcaption>"두 달 만에 두 계정 600, 400"</figcaption></figure></div>
+<p class="swipe">옆으로 넘겨 보세요 &rarr;</p>
+<p class="note">공개에 동의한 실제 글이에요. 매출은 이익이 아니고, 결과는 사람마다 달라요.</p></section>
+
+
+<section class="wrap sec"><div class="dark">
+<p class="kick">첫 걸음은 가볍게</p><h2 style="margin-top:6px">무료 라이브에서<br>상품 하나를 같이 올려 봐요</h2>
+<div class="lv-il"><img src="img/il_live.webp" alt="노트북 화면 속 라이브 수업을 카메라를 끈 채 편하게 보는 그림"><span class="lv-badge"><i></i>라이브</span></div><div class="lv-steps" data-loop><div><em>1</em><b>사업자 등록 살펴보기</b></div><div><em>2</em><b>상품 하나 올리기</b></div><div><em>3</em><b>AI로 상세페이지 만들기</b></div></div>
+<div class="acts"><a class="btn white" href="live.html">무료 라이브 일정 보기<span class="ar">&rarr;</span></a></div>
+<p class="sub" style="font-size:15px;margin-top:12px">보기만 해도 괜찮아요. 카메라는 켜지 않아요.</p></div></section>
+
+<section class="wrap sec"><p class="kick">라이브를 보고 나서</p><h2 style="margin-top:6px">더 필요한 게 있다면,<br>하나만 고르세요</h2><div class="nlist">
+<a href="vod.html"><span class="th"><img src="img/il_p_vod.webp" alt=""></span><span class="w">혼자 다시 보며 익히고 싶다면</span><span class="t">실습 녹화본</span><span class="d">멈추고 돌려 보며 내 속도로</span><span class="p">5만 원</span><span class="go">&rsaquo;</span></a>
+<a href="consult.html"><span class="th"><img src="img/il_p_consult.webp" alt=""></span><span class="w">맞는지 알고 싶거나, 하다가 막혔다면</span><span class="t">1:1 원데이 컨설팅</span><span class="d">사전 질문지를 보고 60분 집중해서 봐요</span><span class="p">20만 원</span><span class="go">&rsaquo;</span></a>
+<a href="mentoring.html"><span class="th m"><img src="img/il_p_mentor.webp" alt=""></span><span class="w">처음부터 옆에서 같이 해 줄 사람이 필요하다면</span><span class="t">1:1 4주 밀착 멘토링</span><span class="d">4주 수업과 2주 챌린지, 질문은 무제한</span><span class="p">200만 원</span><span class="go">&rsaquo;</span></a></div><p class="note" style="margin-top:14px">원데이 컨설팅과 밀착 멘토링은 온라인 또는 대면 중 골라요.</p></section>
+
+<section class="wrap sec"><p class="kick">여럿이 함께 배우고 싶다면</p><h2 style="margin-top:6px">그룹 과정을<br>모으고 있어요</h2>
+<div class="grp"><div class="ph"><img src="img/hero_class.jpg" alt="수강생들이 한 테이블에서 노트북을 펴고 함께 배우는 모습" loading="lazy"></div>
+<div class="t"><span class="pill">모집 중</span><b>먹거리 판매 그룹 과정</b>
+<p>같은 때 시작하는 동기들과 함께 배워요. 서로 묻고 자극받으며 끝까지 가요.</p>
+<div class="gbar" role="img" aria-label="20명 중 8명 모였어요"><i style="width:40%"></i></div>
+<p class="gcnt"><b>20명 중 8명</b> 모였어요 <span class="tbd">예시 숫자</span></p>
+<p class="gnote">20명이 모이면 열려요. 알림을 신청해도 결제는 없어요.</p>
+<a class="btn line" href="#" data-modal="m-group">개설 알림 받기</a></div></div></section>
+</main>
+<footer class="ft"><div class="wrap"><img src="img/logo_h.png" alt="두번째성장">
+<p>두번째 인생, 두번째 선택. 먼저 그 길을 걸어본 사람을 만나는 곳이에요.</p>
+<div class="lk"><a href="profile.html">빛토 프로필</a><a href="https://pf.kakao.com/_lcTxmX/chat" target="_blank" rel="noopener">카카오톡 채널로 물어보기</a><a href="#" data-modal="m-suggest">궁금한 직업 제안하기</a><a href="consult.html">1:1 원데이 컨설팅</a></div>
+<p style="margin-top:14px">사업자 정보, 이용약관, 개인정보처리방침은 오픈 전에 채워요.</p></div></footer>
+<div class="stk"><a class="btn" href="live.html">무료체험 신청하기</a></div>
+<div class="modal" id="m-group"><div class="box"><button class="x" aria-label="닫기">&times;</button>
+<p class="kick">그룹 과정</p><h3 style="margin-top:6px">그룹 개설 알림 받기</h3>
+<p class="sub">20명이 모이면 일정과 수강료를 먼저 알려드려요. 지금 신청해도 결제는 없어요.</p>
+<form><div class="fld"><label>받을 방법</label><div class="seg"><label><input type="radio" name="g" checked> 카카오톡</label><label><input type="radio" name="g"> 문자</label></div></div>
+<div class="fld"><label for="gp">휴대폰 번호</label><input id="gp" type="tel" placeholder="010-0000-0000"></div>
+<label class="agree"><input type="checkbox" checked><span>(필수) 그룹 개설 안내를 위해 번호를 받아요. 개설 안내 외에는 쓰지 않아요.</span></label>
+<button class="btn" type="submit">그룹 개설 알림 받기</button></form>
+<div class="mdone" style="display:none"><h3 style="margin-top:14px">알림 신청이 됐어요</h3><p class="sub">20명이 모이면 일정과 수강료를 카카오톡으로 먼저 알려드려요.</p></div></div></div>
+
+<div class="modal" id="m-job"><div class="box"><button class="x" aria-label="닫기">&times;</button>
+<p class="kick">인터뷰 준비 중</p><h3 style="margin-top:6px" data-title>이 직업 공개 알림 받기</h3>
+<p class="sub">이 직업을 먼저 해본 사람의 하루 영상이 공개되면 알려드려요.</p>
+<form><div class="fld"><label>받을 방법</label><div class="seg"><label><input type="radio" name="j" checked> 카카오톡</label><label><input type="radio" name="j"> 문자</label></div></div>
+<div class="fld"><label for="jp">휴대폰 번호</label><input id="jp" type="tel" placeholder="010-0000-0000"></div>
+<label class="agree"><input type="checkbox" checked><span>(필수) 공개 알림을 위해 번호를 받아요. 알림 외에는 쓰지 않아요.</span></label>
+<button class="btn" type="submit">공개 알림 받기</button></form>
+<div class="mdone" style="display:none"><h3 style="margin-top:14px">알림 신청이 됐어요</h3><p class="sub">영상이 공개되는 날 카카오톡으로 알려드려요. 그동안 먹거리 판매자의 하루를 먼저 보셔도 좋아요.</p>
+<div class="acts"><a class="btn" href="job-food.html">먹거리 판매 체험 보기</a></div></div></div></div>
+
+<div class="modal" id="m-suggest"><div class="box"><button class="x" aria-label="닫기">&times;</button>
+<p class="kick">다음 인터뷰 주제</p><h3 style="margin-top:6px">궁금한 직업 제안하기</h3>
+<p class="sub">만나고 싶은 직업이나 사람을 알려주세요. 다음 인터뷰를 준비할 때 참고할게요.</p>
+<form><div class="fld"><label for="sj">궁금한 직업</label><input id="sj" type="text" placeholder="예: 플로리스트, 반찬가게 사장님"></div>
+<div class="fld"><label for="sw">궁금한 점 (선택)</label><textarea id="sw" placeholder="예: 아이 하교 시간에 맞춰 할 수 있는지"></textarea></div>
+<p class="note">연락처는 받지 않아요. 답을 받고 싶으면 <a class="tlink" href="https://pf.kakao.com/_lcTxmX/chat" target="_blank" rel="noopener">카카오톡 채널</a>로 물어보세요.</p>
+<button class="btn" type="submit">제안 보내기</button></form>
+<div class="mdone" style="display:none"><h3 style="margin-top:14px">제안 고마워요</h3><p class="sub">다음 인터뷰 주제를 정할 때 꼭 볼게요.</p></div></div></div>
+<script>
+function toast(m){var t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2800);}
+document.querySelectorAll('[data-soon]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toast(a.dataset.soon);});});
+function openM(id,title){var m=document.getElementById(id);if(title){var h=m.querySelector('[data-title]');if(h)h.textContent=title;}m.classList.add('on');var f=m.querySelector('form');if(f){f.style.display='';var d=m.querySelector('.mdone');if(d)d.style.display='none';}}
+document.querySelectorAll('[data-modal]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openM(b.dataset.modal,b.dataset.title);});});
+document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))m.classList.remove('on');});
+ var f=m.querySelector('form');if(f)f.addEventListener('submit',function(e){e.preventDefault();f.style.display='none';m.querySelector('.mdone').style.display='block';});});
+document.querySelectorAll('form.page-form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();f.style.display='none';var d=document.getElementById(f.dataset.done);d.classList.add('on');d.scrollIntoView({behavior:'smooth',block:'start'});});});
+(function(){var s=document.querySelector('.stk');if(!s)return;var h=document.querySelector('main section');function f(){s.classList.toggle('show',window.scrollY>(h?h.offsetTop+h.offsetHeight-80:400));}window.addEventListener('scroll',f,{passive:true});f();})();
+
+(function(){var sel='.sec h2,.sec>.sub,.worry p,.story,.dark,.nlist a,.steps3 div,.weeks div,.tl .it,.faq details,.notfor p,.jobs .card,.cases .card,.video,.form,.tbl .row,.card.w,.gal figure,.person>div,.big,.src,.sec .kick,.sec>.photo,.card .photo';
+ var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest('.hero,.jhero,.prof,.modal')});
+ if(!('IntersectionObserver' in window)){return;}
+ els.forEach(function(e){var sib=[].slice.call(e.parentNode.children).filter(function(x){return els.indexOf(x)>-1});var k=sib.indexOf(e);e.classList.add('rv');e.style.transitionDelay=Math.min(k,4)*90+'ms';});
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(function(e){io.observe(e)});
+ document.querySelectorAll('[data-count]').forEach(function(n){var to=+n.dataset.count,done=false;var o=new IntersectionObserver(function(es){if(done||!es[0].isIntersecting)return;done=true;var t0=performance.now();function f(t){var p=Math.min(1,(t-t0)/1400);p=1-Math.pow(1-p,3);n.textContent=Math.round(to*p).toLocaleString('ko-KR');if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);});o.observe(n);});
+})();
+
+;(function(){var c=document.querySelector('[data-pc]');if(!c)return;var f=[].slice.call(c.querySelectorAll('figure')),bars=[].slice.call(c.querySelectorAll('.pc-bars i')),i=0,D=2200,t;
+c.style.setProperty('--d',D+'ms');
+function bar(){bars.forEach(function(b,k){b.className=k<i?'done':'';});var a=bars[i];void a.offsetWidth;a.className='on';}
+function go(n){var p=f[i],q=f[n];p.classList.remove('on');p.classList.add('out');q.classList.add('on');i=n;bar();
+setTimeout(function(){p.style.transition='none';p.classList.remove('out');void p.offsetWidth;p.style.transition='';},560);}
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){bars.forEach(function(b){b.style.display='none'});return;}
+function start(){clearInterval(t);t=setInterval(function(){if(document.visibilityState!=='hidden')go((i+1)%f.length)},D);}
+c.addEventListener('click',function(){go((i+1)%f.length);start();});
+bar();start();})();
+;(function(){var s=document.querySelector('[data-hs]');if(!s)return;
+var F=[].slice.call(s.querySelectorAll('.hs-f')),B=[].slice.call(s.querySelectorAll('.hs-bars i')),q=s.querySelector('.hs-q'),w=s.querySelector('.hs-who'),
+V=JSON.parse(s.getAttribute('data-v')),D=[3800,3800,3800,4800],i=0,t=null,vis=true;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){B.forEach(function(b){b.style.display='none'});return;}
+function bars(){B.forEach(function(b,k){b.className=k<i?'hs-done':'';});var a=B[i];a.style.setProperty('--d',D[i]+'ms');void a.offsetWidth;a.className='hs-run';}
+function show(n){i=n;F.forEach(function(f,k){f.classList.toggle('hs-cur',k===n)});
+q.innerHTML=V[n].q.map(function(x){return '<span class="hs-l"><i>'+x+'</i></span>'}).join('');
+w.textContent=V[n].w;w.style.animation='none';void w.offsetWidth;w.style.animation='';bars();}
+function run(){clearTimeout(t);t=setTimeout(function(){if(vis&&document.visibilityState!=='hidden'){show((i+1)%F.length);}run();},D[i]);}
+s.querySelector('.hs-film').addEventListener('click',function(){show((i+1)%F.length);run();});
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(x){vis=x.isIntersecting;s.classList.toggle('hs-paused',!vis);})},{threshold:.15}).observe(s);}
+bars();run();})();
+;(function(){var c=document.querySelector('[data-chat]');if(!c)return;var ms=[].slice.call(c.querySelectorAll('.km'));
+if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!('IntersectionObserver' in window))return;
+var bs=ms.map(function(m){return m.querySelector('.kb')}),tx=bs.map(function(b){return b.textContent}),go=false;
+c.classList.add('wait');
+function play(){if(go)return;go=true;
+ms.forEach(function(m,k){m.style.minHeight=m.offsetHeight+'px';bs[k].textContent='';});var k=0;
+function next(){if(k>=ms.length){ms.forEach(function(m){m.style.minHeight=''});return;}
+var m=ms[k],b=bs[k],t=tx[k];b.innerHTML='<span class="kdots"><i></i><i></i><i></i></span>';m.classList.add('k-on');
+setTimeout(function(){var n=0;(function ty(){n++;b.textContent=t.slice(0,n);if(n<t.length)setTimeout(ty,48);else{m.classList.add('k-done');k++;setTimeout(next,380);}})();},750);}
+next();}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){io.disconnect();play();}})},{threshold:.4});
+io.observe(c);})();
+
+;(function(){var els=document.querySelectorAll('[data-loop],.wz-il');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('play')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){x.target.classList.toggle('play',x.isIntersecting)})},{rootMargin:'0px 0px -10% 0px'});
+els.forEach(function(e){io.observe(e)});
+function mid(){document.querySelectorAll('.flow').forEach(function(f){var e=f.querySelector('.fs b em');if(e){var a=f.getBoundingClientRect(),b=e.getBoundingClientRect();f.style.setProperty('--mid',(b.top-a.top+b.height/2-1)+'px')}})}
+mid();addEventListener('resize',mid);addEventListener('load',mid);})();
+</script>
+<script>
+(function(){var s=document.querySelector('[data-hv]');if(!s)return;
+var C={"1": {"k": "두번째 인생, 두번째 선택", "h": ["지금 내 생활에서,", "어떤 일을 시작할 수 있을까요?"], "s": "먼저 해본 사람의 하루를 보고 골라요"}, "2": {"k": "다시 일하고 싶은 분께", "h": ["다시 일하고 싶은데,", "어디서부터 할지 막막하다면"], "s": "비슷한 고민에서 먼저 시작한 사람들이 있어요"}, "3": {"k": "내 시간에 맞는 두번째 일", "h": ["아이 곁에서도, 퇴근 뒤에도", "할 수 있는 일이 있어요"], "s": "먼저 해본 사람의 하루를 보고, 해 보고 정해요"}},V=[{"w": "40대 엄마, 온라인 먹거리 판매", "q": "아이 곁에서 다시 내 일을 시작했어요"}, {"w": "50대 주부, 브랜드 리셀", "q": "오래 쉬었던 내가, 설레는 일을 찾았어요"}, {"w": "30대 직장인, 영상 자동화", "q": "퇴근하고 회사 밖 내 수입을 만들어요"}, {"w": "먼저 해본 사람의 하루를 보고 골라요", "q": "다음 두번째 인생은, 이제 내 차례예요"}],m=location.search.match(/c=(\d)/),c=C[(m&&m[1])||'1']||C['1'];
+s.querySelector('[data-k]').textContent=c.k;s.querySelector('[data-s]').textContent=c.s;
+s.querySelector('[data-h]').innerHTML=c.h.map(function(x){return '<span>'+x+'</span>'}).join('');
+var F=[].slice.call(s.querySelectorAll('.hv-f')),A=[].slice.call(s.querySelectorAll('.hv-av')),B=[].slice.call(s.querySelectorAll('.hv-bars i')),
+say=s.querySelector('.hv-say'),w=s.querySelector('[data-w]'),q=s.querySelector('[data-q]'),D=[4800,4800,4800,5600],i=0,t=null,vis=true,
+N=F.length||4;
+function bars(){B.forEach(function(b,k){b.className=k<i?'hv-done':''});var a=B[i];if(!a)return;a.style.setProperty('--d',D[i]+'ms');void a.offsetWidth;a.className='hv-run';}
+function show(n){i=n;F.forEach(function(f,k){f.classList.toggle('hv-cur',k===n)});A.forEach(function(a,k){a.classList.toggle('hv-cur',k===n)});
+s.classList.toggle('hv-all',n===3);w.textContent=V[n].w;q.textContent=V[n].q;say.classList.remove('hv-new');void say.offsetWidth;say.classList.add('hv-new');bars();}
+function run(){clearTimeout(t);t=setTimeout(function(){if(vis&&document.visibilityState!=='hidden')show((i+1)%N);run();},D[i]);}
+var tap=s.querySelector('.hv-film,.hv-avs');if(tap)tap.addEventListener('click',function(){show((i+1)%N);run();});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(x){vis=x.isIntersecting;s.classList.toggle('hv-paused',!vis)})},{threshold:.15}).observe(s);
+show(0);if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))run();})();
+</script>
+</body></html>
