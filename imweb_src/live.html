@@ -567,6 +567,27 @@
 @media(min-width:900px){.sr2 .bcard .btn{width:auto}}
 .sr2 .toast{pointer-events:none}
 .sr2 .note .tlink,.sr2 details p .tlink{display:inline;min-height:0;padding:10px 0}
+.sr2 .photo video,.sr2 .gal video{width:100%;height:100%;object-fit:cover;display:block}
+.sr2 .gal video{aspect-ratio:4/3;border-radius:16px;background:var(--peach2)}
+.sr2 .flow.has-shot .fs{display:flex;flex-direction:column}
+.sr2 .fshot{margin-top:auto;padding-top:10px}
+.sr2 .fshot img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+.sr2 .fshot small{display:block;font-size:11.5px;color:var(--mute);margin-top:4px;line-height:1.3}
+@media(min-width:900px){.sr2 .fshot{max-width:220px;width:100%;margin-left:auto;margin-right:auto}
+.sr2 .fshot small{font-size:13px}}
+@media(min-width:900px){.sr2 .gal.two{grid-template-columns:repeat(2,1fr);max-width:860px}}
+.sr2 .gal video{height:auto;aspect-ratio:4/3}
+@media(max-width:899px){.sr2 .flow.has-shot{grid-template-columns:1fr;gap:14px}
+.sr2 .flow.has-shot .fl-line{display:none}
+.sr2 .flow.has-shot .fs{display:grid;grid-template-columns:84px 1fr;column-gap:14px;row-gap:2px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.sr2 .flow.has-shot .fs .fi{grid-column:1;grid-row:1/span 2;border-radius:14px}
+.sr2 .flow.has-shot .fs b{display:block;grid-column:2;grid-row:1;align-self:end;margin-top:0;font-size:17px;line-height:1.35}
+.sr2 .flow.has-shot .fs b em{display:inline-flex;vertical-align:2px;margin-right:6px}
+.sr2 .flow.has-shot .fs span{grid-column:2;grid-row:2;align-self:start;margin-top:2px;font-size:14.5px}
+.sr2 .flow.has-shot .fshot{grid-column:1/-1;grid-row:3;margin-top:12px;padding-top:0;max-width:none}
+.sr2 .flow.has-shot .fshot small{font-size:12.5px;margin-top:6px}
+
+}
 
 
 
@@ -581,21 +602,21 @@
 <main>
 <section class="wrap" style="padding-top:36px"><p class="crumb">직업 체험 &nbsp;/&nbsp; 무료 라이브</p><h1>먹거리 판매<br>무료 라이브</h1>
 <p class="lead">상품 하나를 같이 올려 봐요.</p>
-<div class="state" aria-label="시연용 상태 바꾸기"><span style="align-self:center;color:var(--mute)">시연용 화면 바꾸기:</span><button class="on" data-s="s1">방송 전</button><button data-s="s2">방송 중</button><button data-s="s3">방송 종료</button></div>
 <div class="lv on" id="s1"><div class="card w" style="margin-top:16px"><span class="pill">방송 전</span>
 <h3 style="margin-top:10px">12월 29일(화) 저녁 8시</h3>
 <dl class="why"><dt>보는 곳</dt><dd>두번째성장 유튜브 라이브. 카메라는 켜지 않아요.</dd><dt>준비물</dt><dd>노트북이면 따라 하기 편해요.</dd><dt>혜택</dt><dd>도매몰 할인 등 4가지. 로그인하고 누르면 바로 신청돼요.</dd></dl>
 <div class="acts"><a class="btn" href="/benefit">무료 혜택 신청하기<span class="ar">&rarr;</span></a></div></div></div>
-<div class="lv" id="s2"><div class="video"><img src="https://whatud.github.io/secondrise-demo-v3/img/hero_class.jpg" alt=""><div class="pl"><i>&#9654;</i>지금 방송 중이에요<span style="font-weight:600;font-size:15px">누르면 유튜브 라이브가 열려요</span></div></div>
-<div class="acts"><a class="btn" href="#" data-soon="시연판이라 실제 방송으로 연결하지 않아요.">라이브 시청하기</a></div></div>
+<div class="lv" id="s2"><div class="video"><div class="pl"><i>&#9654;</i>지금 방송 중이에요<span style="font-weight:600;font-size:15px">누르면 유튜브 라이브가 열려요</span></div></div>
+<div class="acts"><a class="btn" href="#" data-live data-soon="방송 주소는 혜택을 신청하신 분께 카톡으로 보내 드려요.">라이브 시청하기</a></div></div>
 <div class="lv" id="s3"><div class="card w" style="margin-top:16px"><span class="pill soon">방송 종료</span><h3 style="margin-top:10px">이번 라이브는 끝났어요</h3>
 <p class="sub">녹화본으로 내 속도에 맞춰 다시 볼 수 있어요.</p>
 <div class="acts"><a class="btn" href="/vod">녹화본 보러 가기</a></div></div></div></section>
 <section class="wrap sec"><p class="kick">라이브 현장</p><h2 style="margin-top:6px">화면을 같이 보며 따라 해요</h2>
 <div class="lv-il lt"><img src="https://whatud.github.io/secondrise-demo-v3/img/il_live.webp" alt="노트북 화면 속 라이브 수업을 카메라를 끈 채 편하게 보는 그림"><span class="lv-badge"><i></i>라이브</span></div>
-<div class="photo" style="margin-top:18px;aspect-ratio:4/3"><span class="chip">실제 수업 장면</span><img src="https://whatud.github.io/secondrise-demo-v3/img/office_shelf.jpg" alt="함께 일하는 사무실" loading="lazy"></div>
+<div class="photo" style="margin-top:18px;aspect-ratio:4/3"><img src="https://whatud.github.io/secondrise-demo-v3/img/pk_zoom43.jpg" alt="줌 화면을 공유하며 설명하는 송다정 대표" loading="lazy"></div>
 <div class="steps3 lt"><div><b>시작 절차</b>사업자 등록 살펴보기</div><div><b>함께 실습</b>고르고, 계산하고, 올리기</div><div><b>화면 시연</b>AI로 상세페이지 만들기</div></div></section>
-<script>document.querySelectorAll('.state button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.state button').forEach(function(x){x.classList.toggle('on',x===b);document.getElementById(x.dataset.s).classList.toggle('on',x===b);});};});</script></main>
+<script>/* 12/9 라이브 화면은 날짜로 바뀐다: 12/29 20시 전 방송 전, 22시까지 방송 중, 그 뒤 종료. 유튜브 주소가 생기면 LIVE 에 넣는다 */
+(function(){var LIVE='',t=Date.now(),a=Date.parse('2026-12-29T20:00:00+09:00'),b=Date.parse('2026-12-29T22:00:00+09:00'),s=t<a?'s1':(t<b?'s2':'s3');['s1','s2','s3'].forEach(function(id){var e=document.getElementById(id);if(e)e.classList.toggle('on',id===s);});var l=document.querySelector('[data-live]');if(l&&LIVE){l.removeAttribute('data-soon');l.href=LIVE;l.target='_blank';l.rel='noopener';}})();</script></main>
 
 
 <div class="modal" id="m-group"><div class="box"><button class="x" aria-label="닫기">&times;</button>
@@ -630,8 +651,7 @@ function toast(m){var t=document.querySelector('.toast');if(!t){t=document.creat
 document.querySelectorAll('[data-soon]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toast(a.dataset.soon);});});
 function openM(id,title){var m=document.getElementById(id);if(title){var h=m.querySelector('[data-title]');if(h)h.textContent=title;}m.classList.add('on');var f=m.querySelector('form');if(f){f.style.display='';var d=m.querySelector('.mdone');if(d)d.style.display='none';}}
 document.querySelectorAll('[data-modal]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openM(b.dataset.modal,b.dataset.title);});});
-document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))m.classList.remove('on');});
- var f=m.querySelector('form');if(f)f.addEventListener('submit',function(e){e.preventDefault();f.style.display='none';m.querySelector('.mdone').style.display='block';});});
+document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))m.classList.remove('on');});});
 document.querySelectorAll('form.page-form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();f.style.display='none';var d=document.getElementById(f.dataset.done);d.classList.add('on');d.scrollIntoView({behavior:'smooth',block:'start'});});});
 (function(){var s=document.querySelector('.stk');if(!s)return;var h=document.querySelector('main section');function f(){s.classList.toggle('show',window.scrollY>(h?h.offsetTop+h.offsetHeight-80:400));}window.addEventListener('scroll',f,{passive:true});f();})();
 
@@ -683,5 +703,69 @@ var io=new IntersectionObserver(function(es){es.forEach(function(x){x.target.cla
 els.forEach(function(e){io.observe(e)});
 function mid(){document.querySelectorAll('.flow').forEach(function(f){var e=f.querySelector('.fs b em');if(e){var a=f.getBoundingClientRect(),b=e.getBoundingClientRect();f.style.setProperty('--mid',(b.top-a.top+b.height/2-1)+'px')}})}
 mid();addEventListener('resize',mid);addEventListener('load',mid);})();
-</script>
+</script><script>/* 12/9 신청 저장: 서버가 저장했다고 답해야 완료 화면 (customer-form-submit 기준) */
+(function(){
+var EP='https://script.google.com/macros/s/AKfycbwPkZVNa_6WKYBbOup2CmId7BkidqDcKhEnfzF2BHMHbLQ7WNku9E0F-QFG227K8tvE/exec',KAKAO='https://pf.kakao.com/_lcTxmX/chat';
+function confirmedSubmit(o){var finished=false,timer=null,ctrl=null;
+ function end(ok,reason){if(finished)return;finished=true;clearTimeout(timer);try{ok?o.onOk():o.onFail(reason);}catch(e){if(window.console)console.error(e);}}
+ if(!o.endpoint){end(false,'server:no_endpoint');return;}
+ try{ctrl=new AbortController();}catch(e){}
+ timer=setTimeout(function(){try{if(ctrl)ctrl.abort();}catch(e){}end(false,'timeout');},o.timeout||20000);
+ try{fetch(o.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o.payload),signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){return r.text();}).then(function(t){var j=null;try{j=JSON.parse(t);}catch(e){}
+   if(j&&j.ok===true)end(true,'');else end(false,'server:'+((j&&j.error)||'bad_response'));})
+  .catch(function(){end(false,'network');});}catch(e){end(false,'network');}}
+function dl(o){try{(window.dataLayer=window.dataLayer||[]).push(o);}catch(e){}}
+function rid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function vis(e){return !e.closest('[hidden]')&&!e.hidden;}
+function collect(f){var d={};f.querySelectorAll('.fld').forEach(function(x){if(!vis(x))return;
+ var l=x.querySelector('label[for],span.l,label');var k=(l?l.textContent:'').replace(/\s*\(.*?\)\s*/g,'').trim();if(!k)return;
+ var v=[];x.querySelectorAll('input,textarea,select').forEach(function(i){if(i.type==='radio'||i.type==='checkbox'){if(i.checked)v.push(i.parentNode.textContent.trim());}else if(i.value.trim())v.push(i.value.trim());});
+ d[k]=v.join(', ');});return d;}
+function msg(f,t){var m=f.querySelector('.sr-msg');if(!m){m=document.createElement('p');m.className='sr-msg note';m.setAttribute('role','alert');m.style.cssText='color:#c0392b;font-weight:700;margin-top:10px';var b=f.querySelector('button[type=submit]');b.parentNode.insertBefore(m,b.nextSibling);}m.textContent=t;m.hidden=!t;}
+function check(f,type){var tel=f.querySelector('input[type=tel]');
+ if(type==='question'){var n=f.querySelector('input[type=text]');if(n&&!n.value.trim()){n.focus();return '이름을 적어 주세요.';}}
+ if(tel&&vis(tel)&&!/^01\d{8,9}$/.test(tel.value.replace(/\D/g,''))){tel.focus();return '휴대폰 번호를 010으로 시작하게 적어 주세요.';}
+ if(type==='suggest'){var j=f.querySelector('input[type=text]');if(j&&!j.value.trim()){j.focus();return '궁금한 직업을 적어 주세요.';}}
+ var a=f.querySelector('.agree input');if(a&&!a.checked)return '필수 동의에 체크해 주세요.';return '';}
+function failBox(f,reason,text,retry){var x=f.parentNode.querySelector('.sr-fail');
+ if(!x){x=document.createElement('div');x.className='sr-fail';x.setAttribute('role','alert');x.style.cssText='margin-top:16px;padding:18px;border:2px solid #c0392b;border-radius:14px;background:#fff';
+  x.innerHTML='<b style="display:block;font-size:18px;color:#c0392b" data-t></b><p class="sub" style="margin-top:6px" data-d></p>'+
+  '<textarea readonly style="width:100%;min-height:96px;margin-top:10px;font-size:14px;border:1px solid #ddd;border-radius:10px;padding:10px"></textarea>'+
+  '<div class="acts" style="margin-top:12px"><button class="btn" type="button" data-retry>다시 보내기</button><a class="btn line" href="'+KAKAO+'" target="_blank" rel="noopener">카카오톡으로 보내기</a></div>';
+  f.parentNode.insertBefore(x,f.nextSibling);}
+ var slow=reason==='timeout';
+ x.querySelector('[data-t]').textContent=slow?'접수 확인이 늦어지고 있어요':'접수가 아직 안 됐어요';
+ x.querySelector('[data-d]').textContent=slow?'이미 접수됐을 수도 있어요. 확실히 하려면 아래 내용을 복사해 카카오톡 채널로도 보내 주세요.':'인터넷이 잠깐 끊겼거나 회사 보안망이 막았을 수 있어요. 다시 보내 주시거나, 아래 내용을 복사해 카카오톡 채널로 보내 주세요.';
+ x.querySelector('textarea').value=text;x.hidden=false;
+ x.querySelector('[data-retry]').onclick=function(){x.hidden=true;retry();};
+ x.scrollIntoView({behavior:'smooth',block:'center'});}
+function wire(f,type,extra,onOk){if(!f||f.dataset.srWired)return;f.dataset.srWired='1';f.setAttribute('novalidate','');var id=null;
+ f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button[type=submit]');if(b.disabled)return;
+  var bad=check(f,type);msg(f,bad);if(bad)return;
+  if(!id)id=rid();var data=collect(f),ex=extra?extra():{};for(var k in ex)data[k]=ex[k];
+  var payload={type:type,id:id,page:location.pathname,member:window.MEMBER_UID||'',data:data};
+  var text=Object.keys(data).map(function(k){return k+': '+data[k];}).join('\n');
+  var label=b.textContent,tries=0;
+  function go(){tries++;b.disabled=true;b.textContent='보내는 중...';
+   confirmedSubmit({endpoint:EP,payload:payload,timeout:20000,
+    onOk:function(){b.disabled=false;b.textContent=label;var x=f.parentNode.querySelector('.sr-fail');if(x)x.hidden=true;id=null;dl({event:'sr_form_ok',form_type:type});onOk();},
+    onFail:function(r){if(tries<2&&(r==='network'||r==='server:bad_response')){dl({event:'form_error',cta_type:'send_retry',form_type:type,reason:r});setTimeout(go,1500);return;}
+     b.disabled=false;b.textContent=label;dl({event:'form_error',cta_type:'send_fail',form_type:type,reason:r});
+     if(r==='server:phone'){msg(f,'휴대폰 번호를 다시 확인해 주세요.');return;}
+     failBox(f,r,text,function(){tries=0;go();});}});}
+  go();});}
+document.querySelectorAll('.modal').forEach(function(m){var f=m.querySelector('form');if(!f)return;
+ var type=m.id==='m-group'?'group':(m.id==='m-job'?'job':'suggest');
+ wire(f,type,type==='job'?function(){var h=m.querySelector('[data-title]');return {'직업':h?h.textContent.replace(' 공개 알림 받기','').trim():''};}:null,
+  function(){f.style.display='none';m.querySelector('.mdone').style.display='block';});});
+document.querySelectorAll('.qform').forEach(function(f){
+ wire(f,'question',function(){return {'상품':f.id==='mq'?'1:1 4주 밀착 멘토링':'1:1 원데이 컨설팅'};},
+  function(){f.style.display='none';var d=document.getElementById(f.dataset.pay);d.classList.add('on');d.scrollIntoView({behavior:'smooth',block:'start'});});});
+var bf=document.querySelector('.bform');
+if(bf)wire(bf,'benefit',function(){return {'혜택':'도매몰 3% 할인, 마진계산기, AI 상세페이지 이용권, 자동 처리 이용권'};},
+ function(){document.getElementById('bask').style.display='none';var d=document.getElementById('bdone');d.classList.add('on');d.scrollIntoView({behavior:'smooth',block:'start'});});
+// 팝업을 다시 열면 실패 안내와 문구도 처음 상태로
+document.querySelectorAll('[data-modal]').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById(b.dataset.modal);if(!m)return;var x=m.querySelector('.sr-fail');if(x)x.hidden=true;var s=m.querySelector('.sr-msg');if(s)s.hidden=true;});});
+})();</script>
 </div>

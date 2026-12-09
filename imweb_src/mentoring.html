@@ -567,6 +567,27 @@
 @media(min-width:900px){.sr2 .bcard .btn{width:auto}}
 .sr2 .toast{pointer-events:none}
 .sr2 .note .tlink,.sr2 details p .tlink{display:inline;min-height:0;padding:10px 0}
+.sr2 .photo video,.sr2 .gal video{width:100%;height:100%;object-fit:cover;display:block}
+.sr2 .gal video{aspect-ratio:4/3;border-radius:16px;background:var(--peach2)}
+.sr2 .flow.has-shot .fs{display:flex;flex-direction:column}
+.sr2 .fshot{margin-top:auto;padding-top:10px}
+.sr2 .fshot img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+.sr2 .fshot small{display:block;font-size:11.5px;color:var(--mute);margin-top:4px;line-height:1.3}
+@media(min-width:900px){.sr2 .fshot{max-width:220px;width:100%;margin-left:auto;margin-right:auto}
+.sr2 .fshot small{font-size:13px}}
+@media(min-width:900px){.sr2 .gal.two{grid-template-columns:repeat(2,1fr);max-width:860px}}
+.sr2 .gal video{height:auto;aspect-ratio:4/3}
+@media(max-width:899px){.sr2 .flow.has-shot{grid-template-columns:1fr;gap:14px}
+.sr2 .flow.has-shot .fl-line{display:none}
+.sr2 .flow.has-shot .fs{display:grid;grid-template-columns:84px 1fr;column-gap:14px;row-gap:2px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.sr2 .flow.has-shot .fs .fi{grid-column:1;grid-row:1/span 2;border-radius:14px}
+.sr2 .flow.has-shot .fs b{display:block;grid-column:2;grid-row:1;align-self:end;margin-top:0;font-size:17px;line-height:1.35}
+.sr2 .flow.has-shot .fs b em{display:inline-flex;vertical-align:2px;margin-right:6px}
+.sr2 .flow.has-shot .fs span{grid-column:2;grid-row:2;align-self:start;margin-top:2px;font-size:14.5px}
+.sr2 .flow.has-shot .fshot{grid-column:1/-1;grid-row:3;margin-top:12px;padding-top:0;max-width:none}
+.sr2 .flow.has-shot .fshot small{font-size:12.5px;margin-top:6px}
+
+}
 
 
 
@@ -584,11 +605,11 @@
 <p class="price" style="margin-top:14px">200만 원</p>
 <p class="note">4주 정규 수업과 2주 상품 등록 챌린지, 모두 6주예요. 한 달에 10명만 받아요.</p>
 <div class="acts"><a class="btn" href="#apply">사전 질문지 쓰기<span class="ar">&rarr;</span></a></div></div>
-<div class="photo"><span class="chip">실제 수업 장면</span><img src="https://whatud.github.io/secondrise-demo-v3/img/hero_class.jpg" alt="송다정 대표와 수강생들이 노트북 화면을 함께 보는 수업 장면"></div></section>
+<div class="photo"><img src="https://whatud.github.io/secondrise-demo-v3/img/pk2_mentor.jpg" alt="실습 테이블에서 함께 상품을 살펴보는 수업 현장"></div></section>
 <section class="wrap sec"><p class="kick">200만 원에 들어 있는 것</p><h2 style="margin-top:6px">수업이 끝나도<br>혼자 두지 않아요</h2>
 <ul class="incl">
-<li><b>언제든 사무실 방문</b><span>막히면 고덕비즈밸리 사무실로 오세요. 수업이 끝난 뒤에도 횟수 제한이 없어요.</span></li>
-<li><b>무제한 질문</b><span>첫 주문이 헷갈릴 때도, 카톡으로 언제든 물어보세요.</span></li>
+<li><b>끝나고 3개월, 사무실 방문</b><span>막히면 고덕비즈밸리 사무실로 오세요. 수업이 끝난 뒤 3개월까지 와도 돼요.</span></li>
+<li><b>끝나고 3개월, 카톡 질문</b><span>첫 주문이 헷갈릴 때도, 수업이 끝난 뒤 3개월까지 카톡으로 물어보세요.</span></li>
 <li><b>정규 수업 4회, 회당 120분</b><span>1:1이라 내 속도에 맞춰 내 화면으로 해요.</span></li>
 <li><b>2주 상품 등록 챌린지</b><span>배운 대로 혼자 올려 보고, 올린 상품을 점검받아요.</span></li>
 <li><b>내 수업 녹화본, 맞춤 교안과 과제</b><span>잊어버린 단계는 다시 보고 따라 해요.</span></li>
@@ -608,12 +629,12 @@
 <li><em>2주</em><b>AI로 상세페이지 만들어 올리기</b><span>사진을 고르고 이름, 가격, 크기와 배송 정보를 담아 첫 상품을 직접 올려요. <br>해 보는 일: 첫 상품 화면 직접 만들기</span></li>
 <li><em>3주</em><b>주문이 들어오면</b><span>주문 확인, 공급처 전달, 배송 확인 순서를 익혀요. 반복 입력은 자동화로 줄여요. <br>해 보는 일: 내 가게 주문 처리 따라 하기</span></li>
 <li><em>4주</em><b>내 상품 알리기</b><span>손님이 어떤 말로 찾는지 보고, 광고가 보이는 곳과 비용을 배워 남는지 같이 계산해요. <br>해 보는 일: 알릴 방법과 광고비 기준 정하기</span></li>
-<li><em>5~6주</em><b>상품 등록 챌린지</b><span>배운 대로 혼자 상품을 더 올리고, 올린 화면을 점검받아요. <span class="tbd">세부 확정 전</span></span></li></ol>
+<li><em>5~6주</em><b>상품 등록 챌린지</b><span>배운 대로 혼자 상품을 더 올리고, 올린 화면을 점검받아요.</span></li></ol>
 <p class="note">컴퓨터 사용이나 계정 설정에서 막히면, 그 화면부터 같이 봐요.</p></section>
 <section class="wrap sec"><p class="kick">한 달 뒤</p><h2 style="margin-top:6px">내 상품 화면을<br>내 말로 설명해요</h2>
 <p class="sub">"이 상품은 왜 골랐어?" 하고 물으면, 내가 고른 사진과 가격이 담긴 화면을 열어 보여 줄 수 있어요.</p></section>
 <section class="wrap sec"><p class="kick">가르치는 사람</p><div class="prof" style="padding-top:12px">
-<div class="photo"><img src="https://whatud.github.io/secondrise-demo-v3/img/teacher.jpg" alt="해피쏠쏠 송다정 대표"></div>
+<div class="photo"><img src="https://whatud.github.io/secondrise-demo-v3/img/pk2_teacher.jpg" alt="해피쏠쏠 송다정 대표"></div>
 <div><h2>해피쏠쏠 송다정</h2><p class="sub">온라인 셀링 4년차예요. 생활용품, 패션잡화, 아동용품을 거쳐 먹거리까지 직접 팔아 봤어요.</p>
 <p class="sub" style="margin-top:12px"><b>"저도 처음에는 아무것도 몰랐어요."</b> 상품 하나 올리는 것부터 주문 처리까지 다 낯설었어요. 그래서 제가 처음에 가장 궁금했던 것부터 쉽게 알려 드려요.</p>
 <p style="margin-top:14px"><a href="/profile" style="font-weight:800;color:var(--navy);text-decoration:underline;text-underline-offset:4px">송다정 대표 이야기 더 보기</a></p></div></div>
@@ -629,11 +650,9 @@
 <p class="swipe">옆으로 넘겨 보세요 &rarr;</p></section>
 <section class="wrap sec"><p class="kick">대면을 고르셨다면</p><h2 style="margin-top:6px">대면은 여기서 해요</h2>
 <p class="sub">서울 강동구 고덕비즈밸리, 해피쏠쏠 사무실이에요. 온라인은 줌 화면 공유로 해요.</p>
-<div class="gal">
-<figure><img src="https://whatud.github.io/secondrise-demo-v3/img/office_shelf.jpg" alt="상품이 쌓인 해피쏠쏠 사무실"><figcaption>해피쏠쏠 사무실</figcaption></figure>
-<figure><img src="https://whatud.github.io/secondrise-demo-v3/img/hero_office.jpg" alt="수강생들이 각자 노트북으로 작업하는 사무실"><figcaption>노트북을 펴고 같이 봐요</figcaption></figure>
-<figure><img src="https://whatud.github.io/secondrise-demo-v3/img/office_gd1.jpg" alt="고덕비즈밸리 건물 안"><figcaption>고덕비즈밸리</figcaption></figure>
-<figure><img src="https://whatud.github.io/secondrise-demo-v3/img/office_gd2.jpg" alt="고덕비즈밸리 라운지"><figcaption>쉬어 가는 라운지</figcaption></figure></div>
+<div class="gal two">
+<figure><img src="https://whatud.github.io/secondrise-demo-v3/img/pk2_mentor_room.jpg" alt="해피쏠쏠 사무실에서 송다정 대표와 수강생들이 노트북을 펴고 함께 일하는 모습"><figcaption>해피쏠쏠 사무실</figcaption></figure>
+<figure><video src="https://whatud.github.io/secondrise-demo-v3/img/pk2_office_v.mp4" poster="https://whatud.github.io/secondrise-demo-v3/img/pk2_office_v.jpg" autoplay muted loop playsinline preload="metadata" aria-label="사무실 테이블에서 노트북 화면을 함께 보는 6초 영상"></video><figcaption>노트북을 펴고 같이 봐요</figcaption></figure></div>
 <p class="swipe">옆으로 넘겨 보세요 &rarr;</p></section>
 <section class="wrap sec"><p class="kick">진행 방식</p><h2 style="margin-top:6px">수업은 이렇게 해요</h2>
 <div class="who2">
@@ -644,7 +663,7 @@
 <div class="faq" style="margin-top:22px">
 <details><summary>하루에 시간을 얼마나 내야 하나요?</summary><p>처음엔 하루 2시간 넘게 들어요. 익숙해지고 자동화하면 점점 줄어요.</p></details>
 <details><summary>물건을 미리 사 둬야 하나요?</summary><p>공급처가 손님에게 바로 보내는 방식이라 미리 많이 사 둘 부담이 작아요.</p></details>
-<details><summary>수업이 끝나면 혼자 해야 하나요?</summary><p>아니요. 사무실 방문과 카톡 질문은 수업이 끝난 뒤에도 횟수 제한이 없어요.</p></details>
+<details><summary>수업이 끝나면 혼자 해야 하나요?</summary><p>아니요. 사무실 방문과 카톡 질문은 수업이 끝난 뒤 3개월까지 이어져요.</p></details>
 <details><summary>현금영수증이나 세금계산서가 되나요?</summary><p>둘 다 발행돼요.</p></details></div></section>
 <section class="wrap sec" id="apply"><p class="kick">신청은 이렇게</p><h2 style="margin-top:6px">질문지, 결제, 일정 순서예요</h2>
 <ol class="flow3"><li><b>1</b><span>사전 질문지 쓰기</span></li><li><b>2</b><span>결제하기</span></li><li><b>3</b><span>카카오톡으로 일정 잡기</span></li></ol>
@@ -661,16 +680,12 @@
 <div class="fld"><label for="mqq">꼭 묻고 싶은 것 (선택)</label><textarea id="mqq" placeholder="질문을 3개 안으로 적어 주시면 그 답부터 준비해요"></textarea></div>
 <label class="agree"><input type="checkbox" checked><span>(필수) 일정 조율과 수업 준비에만 써요.</span></label>
 <button class="btn" type="submit">질문지 보내고 결제하기</button></form>
-<div class="done" id="mpay"><div class="card w"><span class="pill">2단계 결제 (시연)</span><h3 style="margin-top:10px">1:1 4주 밀착 멘토링 200만 원</h3>
-<p class="sub">질문지를 받았어요. 결제하면 카카오톡으로 일정을 잡아 드려요.</p>
-<form class="page-form" data-done="mpayok"><div class="fld"><span class="l">결제 수단</span><div class="seg"><label><input type="radio" name="mqpm" checked> 카드</label><label><input type="radio" name="mqpm"> 카카오페이</label></div></div>
-<label class="agree"><input type="checkbox" checked><span>(필수) 상품 정보와 환불 규정을 확인했어요.</span></label><button class="btn" type="submit" style="width:100%;margin-top:18px">200만 원 결제하기</button></form>
-<div class="done" id="mpayok"><span class="pill">신청 완료</span><h3 style="margin-top:10px">결제가 끝났어요</h3><p class="sub">질문지를 읽고 카카오톡으로 일정을 잡아 드려요.</p></div></div></div></section>
+<div class="done" id="mpay"><div class="card w"><span class="pill">2단계 결제</span><h3 style="margin-top:10px">1:1 4주 밀착 멘토링 200만 원</h3><p class="sub">질문지를 받았어요. 결제하면 카카오톡으로 일정을 잡아 드려요.</p><p class="note">환불: 첫 수업 전날까지 전액, 시작한 뒤에는 남은 회차만큼 돌려드려요.</p><p class="note">환불: 첫 수업 전날까지 전액, 시작한 뒤에는 남은 회차만큼 돌려드려요.</p><p class="note" data-mem-out>회원으로 결제하면 주문 내역이 남아요. <a class="tlink" href="#" data-mlogin>로그인</a> 또는 <a class="tlink" href="#" data-mjoin>회원가입</a></p><p class="note" data-mem-in hidden>로그인했어요. 주문 내역은 마이페이지에서 볼 수 있어요.</p><a class="btn" href="https://secondrise.co.kr/shop_view/?idx=8" style="width:100%;margin-top:18px">200만 원 결제하기</a></div></div></section>
 <script>
 document.querySelectorAll('.qform').forEach(function(f){
  function st(){var v=(f.querySelector('input[value=sell]')||{}).checked;f.querySelectorAll('.q-new').forEach(function(e){e.hidden=!!v});f.querySelectorAll('.q-sell').forEach(function(e){e.hidden=!v});}
  f.querySelectorAll('input[name$="s"]').forEach(function(r){r.addEventListener('change',st)});st();
- f.addEventListener('submit',function(e){e.preventDefault();f.style.display='none';var d=document.getElementById(f.dataset.pay);d.classList.add('on');d.scrollIntoView({behavior:'smooth',block:'start'});});});
+});
 </script></main>
 
 
@@ -706,8 +721,7 @@ function toast(m){var t=document.querySelector('.toast');if(!t){t=document.creat
 document.querySelectorAll('[data-soon]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toast(a.dataset.soon);});});
 function openM(id,title){var m=document.getElementById(id);if(title){var h=m.querySelector('[data-title]');if(h)h.textContent=title;}m.classList.add('on');var f=m.querySelector('form');if(f){f.style.display='';var d=m.querySelector('.mdone');if(d)d.style.display='none';}}
 document.querySelectorAll('[data-modal]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openM(b.dataset.modal,b.dataset.title);});});
-document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))m.classList.remove('on');});
- var f=m.querySelector('form');if(f)f.addEventListener('submit',function(e){e.preventDefault();f.style.display='none';m.querySelector('.mdone').style.display='block';});});
+document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))m.classList.remove('on');});});
 document.querySelectorAll('form.page-form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();f.style.display='none';var d=document.getElementById(f.dataset.done);d.classList.add('on');d.scrollIntoView({behavior:'smooth',block:'start'});});});
 (function(){var s=document.querySelector('.stk');if(!s)return;var h=document.querySelector('main section');function f(){s.classList.toggle('show',window.scrollY>(h?h.offsetTop+h.offsetHeight-80:400));}window.addEventListener('scroll',f,{passive:true});f();})();
 
@@ -759,5 +773,79 @@ var io=new IntersectionObserver(function(es){es.forEach(function(x){x.target.cla
 els.forEach(function(e){io.observe(e)});
 function mid(){document.querySelectorAll('.flow').forEach(function(f){var e=f.querySelector('.fs b em');if(e){var a=f.getBoundingClientRect(),b=e.getBoundingClientRect();f.style.setProperty('--mid',(b.top-a.top+b.height/2-1)+'px')}})}
 mid();addEventListener('resize',mid);addEventListener('load',mid);})();
-</script>
+</script><script>/* 12/8 아임웹 회원 로그인, 회원가입 연결 */
+(function(){var on=!!window.MEMBER_UID,back=encodeURIComponent(btoa(location.pathname)),M=window.SITE_MEMBER;
+document.querySelectorAll('[data-mem-out]').forEach(function(e){e.hidden=on;});
+document.querySelectorAll('[data-mem-in]').forEach(function(e){e.hidden=!on;});
+document.querySelectorAll('[data-mlogin]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();
+if(M&&M.openLogin){M.openLogin(back,'null',null,'Y');}else if(typeof window.redirectToLoginPage==='function'){window.redirectToLoginPage();}else{location.href='https://secondrise.co.kr/login';}});});
+document.querySelectorAll('[data-mjoin]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();
+if(M&&M.openJoinPatternChoice){M.openJoinPatternChoice(back,'');}else{location.href='https://secondrise.co.kr/login';}});});
+})();</script>
+<script>/* 12/9 신청 저장: 서버가 저장했다고 답해야 완료 화면 (customer-form-submit 기준) */
+(function(){
+var EP='https://script.google.com/macros/s/AKfycbwPkZVNa_6WKYBbOup2CmId7BkidqDcKhEnfzF2BHMHbLQ7WNku9E0F-QFG227K8tvE/exec',KAKAO='https://pf.kakao.com/_lcTxmX/chat';
+function confirmedSubmit(o){var finished=false,timer=null,ctrl=null;
+ function end(ok,reason){if(finished)return;finished=true;clearTimeout(timer);try{ok?o.onOk():o.onFail(reason);}catch(e){if(window.console)console.error(e);}}
+ if(!o.endpoint){end(false,'server:no_endpoint');return;}
+ try{ctrl=new AbortController();}catch(e){}
+ timer=setTimeout(function(){try{if(ctrl)ctrl.abort();}catch(e){}end(false,'timeout');},o.timeout||20000);
+ try{fetch(o.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o.payload),signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){return r.text();}).then(function(t){var j=null;try{j=JSON.parse(t);}catch(e){}
+   if(j&&j.ok===true)end(true,'');else end(false,'server:'+((j&&j.error)||'bad_response'));})
+  .catch(function(){end(false,'network');});}catch(e){end(false,'network');}}
+function dl(o){try{(window.dataLayer=window.dataLayer||[]).push(o);}catch(e){}}
+function rid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function vis(e){return !e.closest('[hidden]')&&!e.hidden;}
+function collect(f){var d={};f.querySelectorAll('.fld').forEach(function(x){if(!vis(x))return;
+ var l=x.querySelector('label[for],span.l,label');var k=(l?l.textContent:'').replace(/\s*\(.*?\)\s*/g,'').trim();if(!k)return;
+ var v=[];x.querySelectorAll('input,textarea,select').forEach(function(i){if(i.type==='radio'||i.type==='checkbox'){if(i.checked)v.push(i.parentNode.textContent.trim());}else if(i.value.trim())v.push(i.value.trim());});
+ d[k]=v.join(', ');});return d;}
+function msg(f,t){var m=f.querySelector('.sr-msg');if(!m){m=document.createElement('p');m.className='sr-msg note';m.setAttribute('role','alert');m.style.cssText='color:#c0392b;font-weight:700;margin-top:10px';var b=f.querySelector('button[type=submit]');b.parentNode.insertBefore(m,b.nextSibling);}m.textContent=t;m.hidden=!t;}
+function check(f,type){var tel=f.querySelector('input[type=tel]');
+ if(type==='question'){var n=f.querySelector('input[type=text]');if(n&&!n.value.trim()){n.focus();return '이름을 적어 주세요.';}}
+ if(tel&&vis(tel)&&!/^01\d{8,9}$/.test(tel.value.replace(/\D/g,''))){tel.focus();return '휴대폰 번호를 010으로 시작하게 적어 주세요.';}
+ if(type==='suggest'){var j=f.querySelector('input[type=text]');if(j&&!j.value.trim()){j.focus();return '궁금한 직업을 적어 주세요.';}}
+ var a=f.querySelector('.agree input');if(a&&!a.checked)return '필수 동의에 체크해 주세요.';return '';}
+function failBox(f,reason,text,retry){var x=f.parentNode.querySelector('.sr-fail');
+ if(!x){x=document.createElement('div');x.className='sr-fail';x.setAttribute('role','alert');x.style.cssText='margin-top:16px;padding:18px;border:2px solid #c0392b;border-radius:14px;background:#fff';
+  x.innerHTML='<b style="display:block;font-size:18px;color:#c0392b" data-t></b><p class="sub" style="margin-top:6px" data-d></p>'+
+  '<textarea readonly style="width:100%;min-height:96px;margin-top:10px;font-size:14px;border:1px solid #ddd;border-radius:10px;padding:10px"></textarea>'+
+  '<div class="acts" style="margin-top:12px"><button class="btn" type="button" data-retry>다시 보내기</button><a class="btn line" href="'+KAKAO+'" target="_blank" rel="noopener">카카오톡으로 보내기</a></div>';
+  f.parentNode.insertBefore(x,f.nextSibling);}
+ var slow=reason==='timeout';
+ x.querySelector('[data-t]').textContent=slow?'접수 확인이 늦어지고 있어요':'접수가 아직 안 됐어요';
+ x.querySelector('[data-d]').textContent=slow?'이미 접수됐을 수도 있어요. 확실히 하려면 아래 내용을 복사해 카카오톡 채널로도 보내 주세요.':'인터넷이 잠깐 끊겼거나 회사 보안망이 막았을 수 있어요. 다시 보내 주시거나, 아래 내용을 복사해 카카오톡 채널로 보내 주세요.';
+ x.querySelector('textarea').value=text;x.hidden=false;
+ x.querySelector('[data-retry]').onclick=function(){x.hidden=true;retry();};
+ x.scrollIntoView({behavior:'smooth',block:'center'});}
+function wire(f,type,extra,onOk){if(!f||f.dataset.srWired)return;f.dataset.srWired='1';f.setAttribute('novalidate','');var id=null;
+ f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button[type=submit]');if(b.disabled)return;
+  var bad=check(f,type);msg(f,bad);if(bad)return;
+  if(!id)id=rid();var data=collect(f),ex=extra?extra():{};for(var k in ex)data[k]=ex[k];
+  var payload={type:type,id:id,page:location.pathname,member:window.MEMBER_UID||'',data:data};
+  var text=Object.keys(data).map(function(k){return k+': '+data[k];}).join('\n');
+  var label=b.textContent,tries=0;
+  function go(){tries++;b.disabled=true;b.textContent='보내는 중...';
+   confirmedSubmit({endpoint:EP,payload:payload,timeout:20000,
+    onOk:function(){b.disabled=false;b.textContent=label;var x=f.parentNode.querySelector('.sr-fail');if(x)x.hidden=true;id=null;dl({event:'sr_form_ok',form_type:type});onOk();},
+    onFail:function(r){if(tries<2&&(r==='network'||r==='server:bad_response')){dl({event:'form_error',cta_type:'send_retry',form_type:type,reason:r});setTimeout(go,1500);return;}
+     b.disabled=false;b.textContent=label;dl({event:'form_error',cta_type:'send_fail',form_type:type,reason:r});
+     if(r==='server:phone'){msg(f,'휴대폰 번호를 다시 확인해 주세요.');return;}
+     failBox(f,r,text,function(){tries=0;go();});}});}
+  go();});}
+document.querySelectorAll('.modal').forEach(function(m){var f=m.querySelector('form');if(!f)return;
+ var type=m.id==='m-group'?'group':(m.id==='m-job'?'job':'suggest');
+ wire(f,type,type==='job'?function(){var h=m.querySelector('[data-title]');return {'직업':h?h.textContent.replace(' 공개 알림 받기','').trim():''};}:null,
+  function(){f.style.display='none';m.querySelector('.mdone').style.display='block';});});
+document.querySelectorAll('.qform').forEach(function(f){
+ wire(f,'question',function(){return {'상품':f.id==='mq'?'1:1 4주 밀착 멘토링':'1:1 원데이 컨설팅'};},
+  function(){f.style.display='none';var d=document.getElementById(f.dataset.pay);d.classList.add('on');d.scrollIntoView({behavior:'smooth',block:'start'});});});
+var bf=document.querySelector('.bform');
+if(bf)wire(bf,'benefit',function(){return {'혜택':'도매몰 3% 할인, 마진계산기, AI 상세페이지 이용권, 자동 처리 이용권'};},
+ function(){document.getElementById('bask').style.display='none';var d=document.getElementById('bdone');d.classList.add('on');d.scrollIntoView({behavior:'smooth',block:'start'});});
+// 팝업을 다시 열면 실패 안내와 문구도 처음 상태로
+document.querySelectorAll('[data-modal]').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById(b.dataset.modal);if(!m)return;var x=m.querySelector('.sr-fail');if(x)x.hidden=true;var s=m.querySelector('.sr-msg');if(s)s.hidden=true;});});
+})();</script>
+<script>/*photo-pick-1209*/if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');v.pause()})}</script>
 </div>
