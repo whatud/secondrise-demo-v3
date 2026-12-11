@@ -1,0 +1,82 @@
+<!-- 두번째성장 GA4 측정 + 로그인 화면 디자인 2026-12-11 시작 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K9X8HQJLHZ"></script>
+<script>
+(function(){
+if(window.__srGa)return;window.__srGa=1;
+var ID='G-K9X8HQJLHZ';
+window.dataLayer=window.dataLayer||[];
+window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+gtag('js',new Date());
+var back=/(^|\.)(kakao\.com|inicis\.com|imweb\.me)$/,ref='';
+try{ref=document.referrer?new URL(document.referrer).hostname:'';}catch(e){}
+gtag('config',ID,back.test(ref)?{ignore_referrer:'true'}:{});
+function send(n,p){p=p||{};p.send_to=ID;p.page_name=location.pathname;gtag('event',n,p);}
+var PAGE={'/find':'click_find','/job':'click_job','/live':'click_live','/benefit':'click_benefit','/oneday':'click_oneday','/mentoring':'click_mentoring','/vod':'click_vod','/stories':'click_stories','/profile':'click_profile','/about':'click_about'};
+function place(e){if(e.closest('main'))return e.closest('.modal')?'popup':'body';if(e.closest('footer'))return 'footer';return 'menu';}
+var quiz=false;
+document.addEventListener('click',function(ev){
+ var t=ev.target;if(!t||!t.closest)return;
+ if(!quiz&&t.closest('#qo button')){quiz=true;send('find_start');}
+ var a=t.closest('a,button');if(!a)return;
+ var label=(a.innerText||'').trim().replace(/\s+/g,' ').slice(0,60),h=a.getAttribute('href')||'',n='',u=null;
+ if(a.matches('.btn-kakao'))n='click_kakao_login';
+ else if(a.hasAttribute('data-modal'))n='click_alarm';
+ else if(h==='#food')n='click_job_trial';
+ else if(h==='#apply')n='click_question';
+ else if(h&&h.charAt(0)!=='#'&&!/^javascript/i.test(h)){
+  try{u=new URL(h,location.href);}catch(e){}
+  if(u){
+   if(u.hostname==='pf.kakao.com')n='click_kakao_channel';
+   else if(/(^|\.)secondrise\.co\.kr$/.test(u.hostname)||u.hostname===location.hostname){
+    if(/^\/shop_view/.test(u.pathname))n='click_buy';
+    else n=PAGE[u.pathname.replace(/\/$/,'')]||'';
+   }
+  }
+ }
+ if(n)send(n,{cta_text:label,cta_place:place(a)});
+},true);
+var dl=window.dataLayer,old=dl.push;
+dl.push=function(){
+ var r=old.apply(dl,arguments),o=arguments[0];
+ if(o&&o.event==='sr_form_ok')send('generate_lead',{form_type:o.form_type});
+ else if(o&&o.event==='form_error')send('form_error',{form_type:o.form_type,reason:o.reason,cta_type:o.cta_type});
+ return r;
+};
+function ready(){
+ var res=document.getElementById('res');
+ if(res&&window.MutationObserver){var m=new MutationObserver(function(){if(res.classList.contains('on')){m.disconnect();send('find_result');}});m.observe(res,{attributes:true,attributeFilter:['class']});}
+ function nm(){
+  var i=document.getElementById('join_name');if(i&&i.placeholder!=='이름')i.placeholder='이름';
+  var b=document.querySelectorAll('.modal_site_join a.holder');
+  for(var k=0;k<b.length;k++)if(b[k].textContent.trim()==='ID/PW 회원가입')b[k].textContent='이메일로 가입하기';
+ }
+ nm();if(window.MutationObserver)new MutationObserver(nm).observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
+})();
+</script>
+<style>
+main .widget.login{box-sizing:border-box;width:calc(100% - 32px);max-width:420px;margin:56px auto 88px!important;padding:40px 32px 30px;background:#fff;border:1px solid #E6E9EF;border-radius:20px;box-shadow:0 12px 40px rgba(30,53,87,.08)}
+main .widget.login .sns_login_form::before{content:"두번째성장 시작하기";display:block;font-size:26px;font-weight:800;color:#15181E;letter-spacing:-.02em;text-align:center;line-height:1.3}
+main .widget.login .sns_login_form::after{content:"처음이어도 카카오로 바로 가입돼요";display:block;font-size:14px;color:#5B6472;text-align:center;margin-top:12px}
+main .widget.login .sns_login_form p{margin:24px 0 0!important}
+.widget.login .btn-kakao{height:54px!important;line-height:54px!important;padding-top:0!important;padding-bottom:0!important;border-radius:12px!important;font-size:16px!important;font-weight:700!important}
+main .widget.login .divider{margin:26px 0 22px!important;color:#6B7280;font-size:14px}
+main .widget.login .input_block{border:0!important;background:none!important}
+main .widget.login .input_form{border:1px solid #D3D8E1!important;border-radius:12px!important;margin:0 0 10px!important;background:#fff!important;overflow:hidden}
+main .widget.login .input_form:focus-within{border-color:#1E3557!important}
+main .widget.login .input_form input{height:50px!important;font-size:16px!important;padding:0 16px!important;border:0!important}
+main .widget.login .cheak_article{margin:6px 0 16px}
+main .widget.login .agree_tit{font-size:14px;color:#4B5563}
+main .widget.login .btn-primary{height:52px!important;border-radius:12px!important;font-size:16px!important;font-weight:700;background:#fff!important;border:1.5px solid #1E3557!important;color:#1E3557!important}
+main .widget.login .over_h{display:flex;justify-content:space-between;align-items:center;margin-top:18px;overflow:visible}
+main .widget.login .over_h a{float:none!important;font-size:14px;color:#5B6472;padding:6px 0}
+main .widget.login .over_h a.float_l{color:#1E3557;font-weight:700}
+.modal_site_join .modal-content,.modal_site_join_policy .modal-content{border-radius:20px!important;overflow:hidden}
+.modal_site_join .widget.login .btn.holder{height:52px!important;line-height:50px!important;padding-top:0!important;padding-bottom:0!important;border-radius:12px!important;font-size:16px!important}
+.modal_site_join .fileupload_profile_img{display:none!important}
+.modal_site_join #join_form .input_block,.modal_site_join #join_form .input_form{border:0!important}.modal_site_join #join_form .input_form{margin-bottom:8px}.modal_site_join #join_form .input_form input{height:50px!important;font-size:16px!important;border:1px solid #D3D8E1!important;border-radius:12px!important}
+.modal_site_join ._join_btn{height:54px!important;border-radius:12px!important;font-size:16px!important;font-weight:700}
+@media (max-width:480px){main .widget.login{margin:24px auto 56px!important;padding:24px 8px;border:0;box-shadow:none}main .widget.login .sns_login_form::before{font-size:24px}}
+</style>
+<!-- 두번째성장 GA4 측정 + 로그인 화면 디자인 끝 -->
